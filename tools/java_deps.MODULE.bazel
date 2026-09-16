@@ -10,6 +10,8 @@ COMMONMARK_VERSION = "0.24.0"
 
 FLOGGER_VERSION = "0.8"
 
+LOG4J2_VERSION = "2.25.1"
+
 SLF4J_VERSION = "2.0.20"
 
 JETTY_VERSION = "12.1.13"
@@ -24,15 +26,16 @@ maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 maven.install(
     name = "external_deps",
     artifacts = [
-        "ch.qos.reload4j:reload4j:1.2.26",
         "com.google.code.findbugs:jsr305:3.0.1",
         "com.google.code.gson:gson:2.14.0",
         "com.google.common.html.types:types:1.0.8",
         "com.google.errorprone:error_prone_annotations:2.46.0",
         "com.google.flogger:flogger:" + FLOGGER_VERSION,
-        "com.google.flogger:flogger-log4j-backend:" + FLOGGER_VERSION,
+        "com.google.flogger:flogger-log4j2-backend:" + FLOGGER_VERSION,
         "com.google.flogger:flogger-system-backend:" + FLOGGER_VERSION,
         "com.google.flogger:google-extensions:" + FLOGGER_VERSION,
+        "org.apache.logging.log4j:log4j-api:" + LOG4J2_VERSION,
+        "org.apache.logging.log4j:log4j-core:" + LOG4J2_VERSION,
         "com.google.guava:failureaccess:1.0.3",
         "com.google.guava:guava:33.5.0-jre",
         "com.google.protobuf:protobuf-java:4.36.2",
@@ -100,17 +103,6 @@ maven.install(
     ],
     strict_visibility = True,
     version_conflict_policy = "pinned",
-)
-
-# flogger-log4j-backend pulls log4j:log4j 1.2.x transitively: end-of-life
-# log4j 1.x carrying multiple CVEs, including the CVE-2021-4104 RCE. reload4j,
-# the patched drop-in fork, is already a direct dependency above and provides
-# the same classes, so exclude the vulnerable log4j jar from the backend's
-# transitive closure, leaving reload4j as the sole log4j-1.x provider.
-maven.amend_artifact(
-    name = "external_deps",
-    coordinates = "com.google.flogger:flogger-log4j-backend:" + FLOGGER_VERSION,
-    exclusions = ["log4j:log4j"],
 )
 
 # Closure Templates (com.google.template:soy) pulls org.json:json 20230618 in
