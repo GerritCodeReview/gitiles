@@ -259,6 +259,119 @@ public class ThymeleafRendererTest {
   }
 
   @Test
+  public void sanitizesDangerousUriSchemesAcrossTemplatesAndPreservesSafeUris() throws Exception {
+    ThymeleafRenderer renderer = new ThymeleafRenderer();
+
+    String repoIndexJs =
+        renderer.render(
+            "com.google.gitiles.templates.RepositoryIndex.repositoryIndex",
+            ImmutableMap.of(
+                "repositoryName", "repo",
+                "menuEntries", ImmutableList.of(),
+                "breadcrumbs", ImmutableList.of(),
+                "mirroredFromUrl", "javascript:alert(document.domain)",
+                "cloneUrl", "https://example.com/repo.git",
+                "hasLog", false));
+    assertThat(repoIndexJs).doesNotContain("href=\"javascript:");
+    assertThat(repoIndexJs).contains("href=\"about:invalid#zSoyz\"");
+
+    String repoIndexGit =
+        renderer.render(
+            "com.google.gitiles.templates.RepositoryIndex.repositoryIndex",
+            ImmutableMap.of(
+                "repositoryName", "repo",
+                "menuEntries", ImmutableList.of(),
+                "breadcrumbs", ImmutableList.of(),
+                "mirroredFromUrl", "git://git.kernel.org/pub/scm/git/git.git",
+                "cloneUrl", "https://example.com/repo.git",
+                "hasLog", false));
+    assertThat(repoIndexGit).contains("href=\"git://git.kernel.org/pub/scm/git/git.git\"");
+
+    String diffHeaderHtml =
+        renderer.render(
+            "com.google.gitiles.templates.DiffDetail.diffHeader",
+            ImmutableMap.of(
+                "fileIndex",
+                0,
+                "firstParts",
+                ImmutableList.of(
+                    ImmutableMap.of("text", "diff --git"),
+                    ImmutableMap.of("text", "a/foo", "url", "javascript:alert(1)"),
+                    ImmutableMap.of("text", "b/foo", "url", "/repo/+/HEAD/foo")),
+                "rest",
+                "index 111..222 100644"));
+    assertThat(diffHeaderHtml).doesNotContain("href=\"javascript:");
+    assertThat(diffHeaderHtml).contains("<a href=\"about:invalid#zSoyz\">a/foo</a>");
+    assertThat(diffHeaderHtml).contains("<a href=\"/repo/+/HEAD/foo\">b/foo</a>");
+
+    String symlinkHtml =
+        renderer.render(
+            "com.google.gitiles.templates.PathDetail.pathDetail",
+            ImmutableMap.of(
+                "title", "link",
+                "repositoryName", "repo",
+                "menuEntries", ImmutableList.of(),
+                "breadcrumbs", ImmutableList.of(),
+                "type", "SYMLINK",
+                "data",
+                    ImmutableMap.of(
+                        "target", "evil",
+                        "targetUrl", "data:text/html,<script>alert(1)</script>")));
+    assertThat(symlinkHtml).doesNotContain("href=\"data:");
+    assertThat(symlinkHtml).contains("<a href=\"about:invalid#zSoyz\">evil</a>");
+
+    String gitlinkHtml =
+        renderer.render(
+            "com.google.gitiles.templates.PathDetail.pathDetail",
+            ImmutableMap.of(
+                "title", "submod",
+                "repositoryName", "repo",
+                "menuEntries", ImmutableList.of(),
+                "breadcrumbs", ImmutableList.of(),
+                "type", "GITLINK",
+                "data",
+                    ImmutableMap.of(
+                        "sha", "deadbeef",
+                        "remoteUrl", "javascript:alert(1)",
+                        "httpUrl", "javascript:alert(1)")));
+    assertThat(gitlinkHtml).doesNotContain("href=\"javascript:");
+    assertThat(gitlinkHtml).contains("<a href=\"about:invalid#zSoyz\">javascript:alert(1)</a>");
+
+    String validPngBlob = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA==";
+    String blobSafeImgHtml =
+        renderer.render(
+            "com.google.gitiles.templates.PathDetail.pathDetail",
+            ImmutableMap.of(
+                "title", "logo.png",
+                "repositoryName", "repo",
+                "menuEntries", ImmutableList.of(),
+                "breadcrumbs", ImmutableList.of(),
+                "type", "REGULAR_FILE",
+                "data", ImmutableMap.of("sha", "1234567", "imgBlob", validPngBlob, "size", "20")));
+    assertThat(blobSafeImgHtml).contains("src=\"" + validPngBlob + "\"");
+
+    String blobSvgImgHtml =
+        renderer.render(
+            "com.google.gitiles.templates.PathDetail.pathDetail",
+            ImmutableMap.of(
+                "title", "bad.svg",
+                "repositoryName", "repo",
+                "menuEntries", ImmutableList.of(),
+                "breadcrumbs", ImmutableList.of(),
+                "type", "REGULAR_FILE",
+                "data",
+                    ImmutableMap.of(
+                        "sha",
+                        "1234567",
+                        "imgBlob",
+                        "data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9YWxlcnQoMSk+PC9zdmc+",
+                        "size",
+                        "42")));
+    assertThat(blobSvgImgHtml).doesNotContain("data:image/svg+xml");
+    assertThat(blobSvgImgHtml).contains("src=\"about:invalid#zSoyz\"");
+  }
+
+  @Test
   public void blocksDataUriOnNonImgSrcAndSanitizesFormAction() throws Exception {
     Path root = tempFolder.newFolder("custom-security").toPath();
     Files.writeString(
