@@ -29,6 +29,7 @@ import com.google.common.hash.Hasher;
 import com.google.common.hash.Hashing;
 import com.google.common.html.types.LegacyConversions;
 import com.google.common.io.ByteStreams;
+import com.google.common.io.Resources;
 import com.google.common.net.HttpHeaders;
 import com.google.template.soy.data.SanitizedContent;
 import com.google.template.soy.data.SanitizedContent.ContentKind;
@@ -68,6 +69,8 @@ public abstract class Renderer {
 
   private static final SanitizedContent THEME_INIT_SCRIPT;
   private static final SanitizedContent THEME_TOGGLE_SCRIPT;
+  protected static final String THEME_INIT_SCRIPT_STRING;
+  protected static final String THEME_TOGGLE_SCRIPT_STRING;
 
   static {
     try {
@@ -77,6 +80,11 @@ public abstract class Renderer {
       THEME_TOGGLE_SCRIPT =
           SanitizedContents.fromResource(
               Renderer.class, "static/theme-toggle.js", UTF_8, ContentKind.JS);
+      THEME_INIT_SCRIPT_STRING =
+          Resources.toString(Resources.getResource(Renderer.class, "static/theme-init.js"), UTF_8);
+      THEME_TOGGLE_SCRIPT_STRING =
+          Resources.toString(
+              Resources.getResource(Renderer.class, "static/theme-toggle.js"), UTF_8);
     } catch (IOException e) {
       throw new ExceptionInInitializerError(e);
     }

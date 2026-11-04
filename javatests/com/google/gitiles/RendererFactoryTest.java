@@ -59,6 +59,18 @@ public class RendererFactoryTest {
   }
 
   @Test
+  public void createsThymeleafRendererWhenConfigured() {
+    Renderer renderer =
+        RendererFactory.createDefaultRenderer(
+            RendererFactory.RENDERER_THYMELEAF,
+            ImmutableMap.of("customGlobal", "val"),
+            "/static/",
+            ImmutableList.<URL>of(),
+            "Test Site");
+    assertThat(renderer).isInstanceOf(ThymeleafRenderer.class);
+  }
+
+  @Test
   public void throwsOnUnsupportedRendererType() {
     assertThrows(
         IllegalArgumentException.class,
@@ -137,5 +149,8 @@ public class RendererFactoryTest {
         () ->
             RendererFactory.register(
                 RendererFactory.RENDERER_SOY, SoyRenderer::new, SoyRenderer::new));
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> RendererFactory.register("THYMELEAF", SoyRenderer::new, SoyRenderer::new));
   }
 }
