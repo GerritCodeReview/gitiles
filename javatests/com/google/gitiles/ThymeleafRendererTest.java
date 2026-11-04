@@ -33,6 +33,25 @@ import org.thymeleaf.templateresolver.ITemplateResolver;
 
 @RunWith(JUnit4.class)
 public class ThymeleafRendererTest {
+  private static final String URI_ATTRIBUTES_TEMPLATE =
+      """
+      <!DOCTYPE html>
+      <html xmlns:th="http://www.thymeleaf.org">
+      <body>
+        <a id="attr" th:attr="href=${url}">attr</a>
+        <a id="append" href="java" th:attrappend="href=${suffix}">append</a>
+        <a id="prepend" href="alert(1)" th:attrprepend="href=${prefix}">prepend</a>
+        <video id="poster" th:poster="${url}"></video>
+        <blockquote id="cite" th:cite="${url}"></blockquote>
+        <div id="xmlbase" th:xmlbase="${url}"></div>
+        <div id="default" th:data-tree-url="${url}"></div>
+        <div id="multi" th:attr="data-worker-url=${url}, data-kind=${url}, aria-label=${url}"></div>
+        <svg><a id="xlink" th:attr="'xlink:href'=${url}">xlink</a></svg>
+        <img id="img" th:attr="src=${img}">
+      </body>
+      </html>\
+      """;
+
   @Rule public final TemporaryFolder tempFolder = new TemporaryFolder();
 
   @Test
@@ -237,5 +256,212 @@ public class ThymeleafRendererTest {
         ImmutableMap.of("nextUrl", "/log?start=next", "nextText", "Next"));
     assertThat(footerWriter.toString()).contains("</ol>");
     assertThat(footerWriter.toString()).contains("Next");
+  }
+
+  @Test
+  public void blocksDataUriOnNonImgSrcAndSanitizesFormAction() throws Exception {
+    Path root = tempFolder.newFolder("custom-security").toPath();
+    Files.writeString(
+        root.resolve("Sec.html"),
+        """
+        <!DOCTYPE html>
+        <html xmlns:th="http://www.thymeleaf.org">
+        <body>
+          <script th:src="${scriptSrc}"></script>
+          <form th:action="${formAction}">
+            <button th:formaction="${btnAction}">Go</button>
+            <button th:formaction="${emptyAction}">Empty</button>
+          </form>
+        </body>
+        </html>\
+        """,
+        UTF_8);
+
+    ThymeleafRenderer renderer =
+        new ThymeleafRenderer(
+            ImmutableMap.of(), "/static/", ImmutableList.of(), "Gitiles", root.toString());
+    String html =
+        renderer.render(
+            "Sec",
+            ImmutableMap.of(
+                "scriptSrc", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA==",
+                "formAction", "javascript:alert(1)",
+                "btnAction", "vbscript:msgbox(1)",
+                "emptyAction", ""));
+    assertThat(html).contains("<script src=\"about:invalid#zSoyz\"></script>");
+    assertThat(html).contains("<form action=\"about:invalid#zSoyz\">");
+    assertThat(html).contains("<button formaction=\"about:invalid#zSoyz\">Go</button>");
+    assertThat(html).contains("<button>Empty</button>");
+  }
+
+  @Test
+  public void sanitizesUriAttributesSetByAnyProcessor() throws Exception {
+    ThymeleafRenderer renderer = rendererForTemplate("UriAttrs.html", URI_ATTRIBUTES_TEMPLATE);
+
+    String html =
+        renderer.render(
+            "UriAttrs",
+            ImmutableMap.of(
+                "url", "javascript:alert(1)",
+                "suffix", "script:alert(1)",
+                "prefix", "javascript:",
+                "img", "javascript:alert(1)"));
+    assertThat(html).contains("<a id=\"attr\" href=\"about:invalid#zSoyz\">attr</a>");
+    assertThat(html).contains("<a id=\"append\" href=\"about:invalid#zSoyz\">append</a>");
+    assertThat(html).contains("<a id=\"prepend\" href=\"about:invalid#zSoyz\">prepend</a>");
+    assertThat(html).contains("<video id=\"poster\" poster=\"about:invalid#zSoyz\"></video>");
+    assertThat(html).contains("<blockquote id=\"cite\" cite=\"about:invalid#zSoyz\"></blockquote>");
+    assertThat(html).contains("<div id=\"xmlbase\" xml:base=\"about:invalid#zSoyz\"></div>");
+    assertThat(html).contains("<div id=\"default\" data-tree-url=\"about:invalid#zSoyz\"></div>");
+    assertThat(html)
+        .contains(
+            "<div id=\"multi\" data-worker-url=\"about:invalid#zSoyz\""
+                + " data-kind=\"javascript:alert(1)\" aria-label=\"javascript:alert(1)\"></div>");
+    assertThat(html).contains("<a id=\"xlink\" xlink:href=\"about:invalid#zSoyz\">xlink</a>");
+    assertThat(html).contains("<img id=\"img\" src=\"about:invalid#zSoyz\">");
+  }
+
+  @Test
+  public void preservesSafeUriAttributesSetByAnyProcessor() throws Exception {
+    ThymeleafRenderer renderer = rendererForTemplate("UriAttrs.html", URI_ATTRIBUTES_TEMPLATE);
+
+    String html =
+        renderer.render(
+            "UriAttrs",
+            ImmutableMap.of(
+                "url", "https://example.com/a?b=1&c=2",
+                "suffix", "/x",
+                "prefix", "/",
+                "img", "data:image/png;base64,iVBORw0KGgo="));
+    String url = "https://example.com/a?b=1&amp;c=2";
+    assertThat(html).contains("<a id=\"attr\" href=\"" + url + "\">attr</a>");
+    assertThat(html).contains("<a id=\"append\" href=\"java/x\">append</a>");
+    assertThat(html).contains("<a id=\"prepend\" href=\"/alert(1)\">prepend</a>");
+    assertThat(html).contains("<div id=\"default\" data-tree-url=\"" + url + "\"></div>");
+    assertThat(html).contains("<a id=\"xlink\" xlink:href=\"" + url + "\">xlink</a>");
+    assertThat(html).contains("<img id=\"img\" src=\"data:image/png;base64,iVBORw0KGgo=\">");
+  }
+
+  @Test
+  public void removesScriptStyleAndHtmlAttributesSetByAnyProcessor() throws Exception {
+    ThymeleafRenderer renderer =
+        rendererForTemplate(
+            "UnsafeAttrs.html",
+            """
+            <!DOCTYPE html>
+            <html xmlns:th="http://www.thymeleaf.org">
+            <head>
+              <meta http-equiv="refresh" th:content="${value}">
+              <meta name="description" th:content="${value}">
+            </head>
+            <body>
+              <a id="onclick" onclick="go()" th:attr="onclick=${value}">onclick</a>
+              <a id="ondefault" th:onpointerdown="${value}">ondefault</a>
+              <div id="style" th:style="${value}"></div>
+              <div id="attrstyle" style="color: red" th:attr="style=${value}"></div>
+              <iframe id="srcdoc" th:attr="srcdoc=${value}"></iframe>
+            </body>
+            </html>\
+            """);
+
+    String html = renderer.render("UnsafeAttrs", ImmutableMap.of("value", "alert(1)"));
+    assertThat(html).contains("<meta http-equiv=\"refresh\">");
+    assertThat(html).contains("<meta name=\"description\" content=\"alert(1)\">");
+    assertThat(html).contains("<a id=\"onclick\">onclick</a>");
+    assertThat(html).contains("<a id=\"ondefault\">ondefault</a>");
+    assertThat(html).contains("<div id=\"style\"></div>");
+    assertThat(html).contains("<div id=\"attrstyle\"></div>");
+    assertThat(html).contains("<iframe id=\"srcdoc\"></iframe>");
+  }
+
+  @Test
+  public void removesUriAttributesOfEmbeddingElements() throws Exception {
+    ThymeleafRenderer renderer =
+        rendererForTemplate(
+            "EmbedAttrs.html",
+            """
+            <!DOCTYPE html>
+            <html xmlns:th="http://www.thymeleaf.org">
+            <head>
+              <base th:href="${url}">
+            </head>
+            <body>
+              <iframe id="iframe" th:src="${url}" th:title="${title}"></iframe>
+              <iframe id="iframeattr" th:attr="src=${url}"></iframe>
+              <object id="object" th:data="${url}"></object>
+              <embed id="embed" th:src="${url}">
+              <applet id="applet" th:codebase="${url}"></applet>
+            </body>
+            </html>\
+            """);
+
+    String html =
+        renderer.render(
+            "EmbedAttrs", ImmutableMap.of("url", "https://example.com/page", "title", "Example"));
+    assertThat(html).doesNotContain("example.com");
+    assertThat(html).contains("<base>");
+    assertThat(html).contains("<iframe id=\"iframe\" title=\"Example\"></iframe>");
+    assertThat(html).contains("<iframe id=\"iframeattr\"></iframe>");
+    assertThat(html).contains("<object id=\"object\"></object>");
+    assertThat(html).contains("<embed id=\"embed\">");
+    assertThat(html).contains("<applet id=\"applet\"></applet>");
+  }
+
+  @Test
+  public void dropsAttributesWithInvalidNames() throws Exception {
+    ThymeleafRenderer renderer =
+        rendererForTemplate(
+            "AttrNames.html",
+            """
+            <!DOCTYPE html>
+            <html xmlns:th="http://www.thymeleaf.org">
+            <body>
+              <a id="names" th:attr="${a}=${value}, ${b}=${value}, ${c}=${value}">names</a>
+            </body>
+            </html>\
+            """);
+
+    String html =
+        renderer.render(
+            "AttrNames",
+            ImmutableMap.of(
+                "a", "x onclick",
+                "b", " onclick",
+                "c", "href ",
+                "value", "alert(1)"));
+    assertThat(html).contains("<a id=\"names\">names</a>");
+  }
+
+  @Test
+  public void quotesAttributeValuesReplacingUnquotedAttributes() throws Exception {
+    ThymeleafRenderer renderer =
+        rendererForTemplate(
+            "Unquoted.html",
+            """
+            <!DOCTYPE html>
+            <html xmlns:th="http://www.thymeleaf.org">
+            <body>
+              <a id="href" th:href=${url}>href</a>
+              <a id="title" title=x th:attr="title=${title}">title</a>
+            </body>
+            </html>\
+            """);
+
+    String html =
+        renderer.render(
+            "Unquoted",
+            ImmutableMap.of(
+                "url", "https://example.com/ onclick=alert(1)",
+                "title", "y onmouseover=alert(1)"));
+    assertThat(html)
+        .contains("<a id=\"href\" href=\"https://example.com/ onclick=alert(1)\">href</a>");
+    assertThat(html).contains("<a id=\"title\" title=\"y onmouseover=alert(1)\">title</a>");
+  }
+
+  private ThymeleafRenderer rendererForTemplate(String fileName, String template) throws Exception {
+    Path root = tempFolder.newFolder().toPath();
+    Files.writeString(root.resolve(fileName), template, UTF_8);
+    return new ThymeleafRenderer(
+        ImmutableMap.of(), "/static/", ImmutableList.of(), "Gitiles", root.toString());
   }
 }

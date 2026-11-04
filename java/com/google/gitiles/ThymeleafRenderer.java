@@ -246,7 +246,8 @@ public class ThymeleafRenderer extends Renderer {
             processors.add(
                 new StandardRemovableAttributeTagProcessor(dialectPrefix, "data-line-number"));
             processors.add(new SpanLineProcessor(dialectPrefix));
-            return processors;
+            // Sanitize attributes set by any processor (th:href, th:attr, th:attrappend, ...).
+            return AttributeSanitizingTagProcessor.wrapAll(processors);
           }
         });
     if (customHtml != null && !customHtml.isEmpty()) {
