@@ -162,36 +162,49 @@ public abstract class Renderer {
     this.siteTitle = siteTitle;
   }
 
-  public HashCode getTemplateHash(String soyFile) {
-    return hashes.computeIfAbsent(soyFile, this::computeTemplateHash);
+  public HashCode getTemplateHash(String templateFile) {
+    return hashes.computeIfAbsent(templateFile, this::computeTemplateHash);
   }
 
-  HashCode computeTemplateHash(String soyFile) {
-    URL u = templates.get(soyFile);
-    checkState(u != null, "Missing Soy template %s", soyFile);
+  HashCode computeTemplateHash(String templateFile) {
+    URL u = templates.get(templateFile);
+    checkState(u != null, "Missing template %s", templateFile);
 
     Hasher h = Hashing.murmur3_128().newHasher();
     try (InputStream is = u.openStream();
         OutputStream os = Funnels.asOutputStream(h)) {
       ByteStreams.copy(is, os);
     } catch (IOException e) {
-      throw new IllegalStateException("Missing Soy template " + soyFile, e);
+      throw new IllegalStateException("Missing template " + templateFile, e);
     }
     return h.hash();
   }
 
+  public void render(Appendable out, String templateName, Map<String, ?> data) throws IOException {
+    SoySauce.Renderer r = newRenderer(templateName).setData(data);
+    if (!r.renderHtml(out).result().isDone()) {
+      throw new IOException("failed to render HTML");
+    }
+  }
+
+  public String render(String templateName, Map<String, ?> data) throws IOException {
+    return render(templateName, Optional.empty(), data);
+  }
+
+  public String render(String templateName, Optional<HttpServletRequest> req, Map<String, ?> data)
+      throws IOException {
+    return newRenderer(templateName, req).setData(data).renderHtml().get().toString();
+  }
+
   void renderHtml(
-      HttpServletRequest req, HttpServletResponse res, String templateName, Map<String, ?> soyData)
+      HttpServletRequest req,
+      HttpServletResponse res,
+      String templateName,
+      Map<String, ?> templateData)
       throws IOException {
     res.setContentType("text/html");
     res.setCharacterEncoding("UTF-8");
-    byte[] data =
-        newRenderer(templateName, Optional.of(req))
-            .setData(soyData)
-            .renderHtml()
-            .get()
-            .toString()
-            .getBytes(UTF_8);
+    byte[] data = render(templateName, Optional.of(req), templateData).getBytes(UTF_8);
     if (BaseServlet.acceptsGzipEncoding(req)) {
       res.addHeader(HttpHeaders.VARY, HttpHeaders.ACCEPT_ENCODING);
       res.setHeader(HttpHeaders.CONTENT_ENCODING, "gzip");
@@ -202,9 +215,12 @@ public abstract class Renderer {
   }
 
   OutputStream renderHtmlStreaming(
-      HttpServletRequest req, HttpServletResponse res, String templateName, Map<String, ?> soyData)
+      HttpServletRequest req,
+      HttpServletResponse res,
+      String templateName,
+      Map<String, ?> templateData)
       throws IOException {
-    return renderHtmlStreaming(req, res, false, templateName, soyData);
+    return renderHtmlStreaming(req, res, false, templateName, templateData);
   }
 
   OutputStream renderHtmlStreaming(
@@ -212,10 +228,9 @@ public abstract class Renderer {
       HttpServletResponse res,
       boolean gzip,
       String templateName,
-      Map<String, ?> soyData)
+      Map<String, ?> templateData)
       throws IOException {
-    String html =
-        newRenderer(templateName, Optional.of(req)).setData(soyData).renderHtml().get().toString();
+    String html = render(templateName, Optional.of(req), templateData);
     int id = html.indexOf(PLACEHOLDER);
     checkArgument(id >= 0, "Template must contain %s", PLACEHOLDER);
 
