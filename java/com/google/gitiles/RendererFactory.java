@@ -33,8 +33,10 @@ import javax.annotation.Nullable;
  */
 public class RendererFactory {
   public static final String RENDERER_SOY = "soy";
+  public static final String RENDERER_THYMELEAF = "thymeleaf";
   public static final String DEFAULT_RENDERER = RENDERER_SOY;
-  private static final ImmutableSet<String> BUILT_IN_RENDERERS = ImmutableSet.of(RENDERER_SOY);
+  private static final ImmutableSet<String> BUILT_IN_RENDERERS =
+      ImmutableSet.of(RENDERER_SOY, RENDERER_THYMELEAF);
 
   /** Creator for production (precompiled/cached classpath) {@link Renderer} instances. */
   @FunctionalInterface
@@ -70,11 +72,13 @@ public class RendererFactory {
 
   static {
     registerBuiltIn(RENDERER_SOY, SoyRenderer::new, SoyRenderer::new);
+    registerBuiltIn(RENDERER_THYMELEAF, ThymeleafRenderer::new, ThymeleafRenderer::new);
   }
 
   /**
    * Registers a custom template engine implementation under {@code rendererType}
-   * (case-insensitive). Built-in renderers ({@link #RENDERER_SOY}) cannot be overwritten.
+   * (case-insensitive). Built-in renderers ({@link #RENDERER_SOY}, {@link #RENDERER_THYMELEAF})
+   * cannot be overwritten.
    */
   public static void register(
       String rendererType,
