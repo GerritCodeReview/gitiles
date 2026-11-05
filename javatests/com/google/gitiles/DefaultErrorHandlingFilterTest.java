@@ -53,6 +53,16 @@ public class DefaultErrorHandlingFilterTest {
         new DefaultRenderer(GitilesServlet.STATIC_PREFIX, ImmutableList.<URL>of(), "test site"));
   }
 
+  @Test
+  public void ioExceptionWhileRenderingWithThymeleafIsInternalServerError() throws Exception {
+    assertInternalServerErrorOnIOException(
+        new DefaultRenderer(
+            GitilesServlet.STATIC_PREFIX,
+            ImmutableList.<URL>of(),
+            "test site",
+            RendererFactory.RENDERER_THYMELEAF));
+  }
+
   private static void assertInternalServerErrorOnIOException(Renderer renderer) throws Exception {
     MetaFilter filter = new MetaFilter();
     filter
