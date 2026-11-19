@@ -285,6 +285,48 @@ public class SoyVsThymeleafGoldenTest {
   }
 
   @Test
+  public void testLeanBlobParity() throws Exception {
+    repo.branch("lean-blob")
+        .commit()
+        .message("Add Lean blob")
+        .add(
+            "Math/Basic.lean",
+            "/-! Module doc -/\ntheorem add_zero (n : Nat) : n + 0 = n := by simp\n")
+        .create();
+
+    String path = "/repo/+/refs/heads/lean-blob/Math/Basic.lean";
+    String soyRendered = renderWithServlet(soyServlet, path);
+    String thymeleafRendered = renderWithServlet(thymeleafServlet, path);
+    for (String html : ImmutableList.of(soyRendered, thymeleafRendered)) {
+      assertThat(html).contains("lean.css");
+      assertThat(html).contains("doc.css");
+      assertThat(html).contains("prettify.css");
+      assertThat(html).contains("class=\"LeanView\"");
+      assertThat(html).contains("add_zero");
+      assertThat(html)
+          .contains(
+              "[Rendered | <a href=\"/b/repo/+/refs/heads/lean-blob/Math/Basic.lean?lean=0\">Plain"
+                  + " text</a>]");
+    }
+    assertThat(snippet(thymeleafRendered, "<div class=\"u-sha1 u-monospace BlobSha1\">", "</div>"))
+        .isEqualTo(snippet(soyRendered, "<div class=\"u-sha1 u-monospace BlobSha1\">", "</div>"));
+
+    String soyPlain = renderWithServlet(soyServlet, path, "lean=0");
+    String thymeleafPlain = renderWithServlet(thymeleafServlet, path, "lean=0");
+    for (String html : ImmutableList.of(soyPlain, thymeleafPlain)) {
+      assertThat(html).doesNotContain("lean.css");
+      assertThat(html).doesNotContain("class=\"LeanView\"");
+      assertThat(html).contains("<table class=\"FileContents\">");
+      assertThat(html)
+          .contains(
+              "[<a href=\"/b/repo/+/refs/heads/lean-blob/Math/Basic.lean\">Rendered</a> | Plain"
+                  + " text]");
+    }
+    assertThat(snippet(thymeleafPlain, "<div class=\"u-sha1 u-monospace BlobSha1\">", "</div>"))
+        .isEqualTo(snippet(soyPlain, "<div class=\"u-sha1 u-monospace BlobSha1\">", "</div>"));
+  }
+
+  @Test
   public void testPathDetailBlobRowsParity() throws Exception {
     String soyHtml = renderWithServlet(soyServlet, "/repo/+/master/src/Main.java");
     String thymeleafHtml = renderWithServlet(thymeleafServlet, "/repo/+/master/src/Main.java");

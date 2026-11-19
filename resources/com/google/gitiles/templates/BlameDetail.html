@@ -8,7 +8,7 @@
     <div th:class="${regions != null} ? 'Container Container--fullWidth' : 'Container'">
       <div th:replace="~{Common :: breadcrumbs(breadcrumbs=${breadcrumbs})}"></div>
       <th:block th:if="${regions != null}">
-        <div th:replace="~{ObjectDetail :: blobHeader(sha=${data.sha}, fileUrl=${data.fileUrl}, logUrl=${data.logUrl}, blameUrl=${data.blameUrl}, docUrl=${data.docUrl}, editUrl=${data.editUrl})}"></div>
+        <div th:replace="~{ObjectDetail :: blobHeader(sha=${data.sha}, fileUrl=${data.fileUrl}, logUrl=${data.logUrl}, blameUrl=${data.blameUrl}, docUrl=${data.docUrl}, editUrl=${data.editUrl}, leanPlainTextUrl=null, leanRenderedUrl=null)}"></div>
         <table class="Blame">
           <tr th:each="line, stat : ${data.lines}" th:with="region=${regions[stat.index]}" th:class="'Blame-region ' + (${region['class'] != null} ? ${region['class']} : '')">
             <th:block th:if="${region.abbrevSha != null}">
@@ -29,7 +29,7 @@
         </table>
       </th:block>
       <th:block th:unless="${regions != null}">
-        <div th:replace="~{ObjectDetail :: blobDetail(sha=${data.sha}, fileUrl=${data.fileUrl}, logUrl=${data.logUrl}, blameUrl=${data.blameUrl}, docUrl=${data.docUrl}, editUrl=${data.editUrl}, imgBlob=${data.imgBlob}, lines=${data.lines}, size=${data['size']})}"></div>
+        <div th:replace="~{ObjectDetail :: blobDetail(sha=${data.sha}, fileUrl=${data.fileUrl}, logUrl=${data.logUrl}, blameUrl=${data.blameUrl}, docUrl=${data.docUrl}, editUrl=${data.editUrl}, imgBlob=${data.imgBlob}, lines=${data.lines}, size=${data['size']}, leanHtml=null, leanPlainTextUrl=null, leanRenderedUrl=null)}"></div>
         <div class="FileContents-binary">No blame information available</div>
       </th:block>
     </div>

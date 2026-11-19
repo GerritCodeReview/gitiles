@@ -98,34 +98,37 @@
     </div>
   </div>
 
-  <div th:fragment="blobHeader(sha, fileUrl, logUrl, blameUrl, docUrl, editUrl)" class="u-sha1 u-monospace BlobSha1"><th:block th:text="'blob: ' + ${sha}"></th:block><th:block th:if="${fileUrl != null and fileUrl != ''}"> [<a th:href="${fileUrl}">file</a>]</th:block><th:block th:if="${logUrl != null and logUrl != ''}"> [<a th:href="${logUrl}">log</a>]</th:block><th:block th:if="${blameUrl != null and blameUrl != ''}"> [<a th:href="${blameUrl}">blame</a>]</th:block><th:block th:if="${docUrl != null and docUrl != ''}"> [<a th:href="${docUrl}">view</a>]</th:block><th:block th:if="${editUrl != null and editUrl != ''}"> [<a th:href="${editUrl}">edit</a>]</th:block></div>
+  <div th:fragment="blobHeader(sha, fileUrl, logUrl, blameUrl, docUrl, editUrl, leanPlainTextUrl, leanRenderedUrl)" class="u-sha1 u-monospace BlobSha1"><th:block th:text="'blob: ' + ${sha}"></th:block><th:block th:if="${fileUrl != null and fileUrl != ''}"> [<a th:href="${fileUrl}">file</a>]</th:block><th:block th:if="${logUrl != null and logUrl != ''}"> [<a th:href="${logUrl}">log</a>]</th:block><th:block th:if="${blameUrl != null and blameUrl != ''}"> [<a th:href="${blameUrl}">blame</a>]</th:block><th:block th:if="${docUrl != null and docUrl != ''}"> [<a th:href="${docUrl}">view</a>]</th:block><th:block th:if="${editUrl != null and editUrl != ''}"> [<a th:href="${editUrl}">edit</a>]</th:block><th:block th:if="${leanPlainTextUrl != null and leanPlainTextUrl != ''}"> [Rendered | <a th:href="${leanPlainTextUrl}">Plain text</a>]</th:block><th:block th:if="${leanRenderedUrl != null and leanRenderedUrl != ''}"> [<a th:href="${leanRenderedUrl}">Rendered</a> | Plain text]</th:block></div>
 
-  <th:block th:fragment="blobDetail(sha, fileUrl, logUrl, blameUrl, docUrl, editUrl, imgBlob, lines, size)">
-    <div th:replace="~{ObjectDetail :: blobHeader(sha=${sha}, fileUrl=${fileUrl}, logUrl=${logUrl}, blameUrl=${blameUrl}, docUrl=${docUrl}, editUrl=${editUrl})}"></div>
-    <th:block th:if="${lines != null}">
-      <th:block th:if="${!lines.isEmpty()}">
-        <!--/* A row must not have whitespace between its tags: rows are white-space: pre, so
-               browsers such as Firefox would render it. Break lines inside the tags instead. */-->
-        <table class="FileContents">
-          <tr th:each="line, stat : ${lines}" class="u-pre u-monospace FileContents-line"><td
-              class="u-lineNum u-noSelect FileContents-lineNum" th:data-line-number="${stat.count}"></td><td
-              class="FileContents-lineContents" th:id="${stat.count}"><span th:each="span : ${line}" th:class="${span.classes}" th:text="${span.text}"></span></td></tr>
-        </table>
-        <script th:attr="nonce=${csp_nonce}">
-          for (let lineNumEl of document.querySelectorAll('td.u-lineNum')) {
-            lineNumEl.onclick = () => {
-              window.location.hash =
-                  `#${lineNumEl.getAttribute('data-line-number')}`;
-            };
-          }
-        </script>
+  <th:block th:fragment="blobDetail(sha, fileUrl, logUrl, blameUrl, docUrl, editUrl, imgBlob, lines, size, leanHtml, leanPlainTextUrl, leanRenderedUrl)">
+    <div th:replace="~{ObjectDetail :: blobHeader(sha=${sha}, fileUrl=${fileUrl}, logUrl=${logUrl}, blameUrl=${blameUrl}, docUrl=${docUrl}, editUrl=${editUrl}, leanPlainTextUrl=${leanPlainTextUrl}, leanRenderedUrl=${leanRenderedUrl})}"></div>
+    <th:block th:if="${leanHtml != null}" th:utext="${leanHtml}"></th:block>
+    <th:block th:unless="${leanHtml != null}">
+      <th:block th:if="${lines != null}">
+        <th:block th:if="${!lines.isEmpty()}">
+          <!--/* A row must not have whitespace between its tags: rows are white-space: pre, so
+                 browsers such as Firefox would render it. Break lines inside the tags instead. */-->
+          <table class="FileContents">
+            <tr th:each="line, stat : ${lines}" class="u-pre u-monospace FileContents-line"><td
+                class="u-lineNum u-noSelect FileContents-lineNum" th:data-line-number="${stat.count}"></td><td
+                class="FileContents-lineContents" th:id="${stat.count}"><span th:each="span : ${line}" th:class="${span.classes}" th:text="${span.text}"></span></td></tr>
+          </table>
+          <script th:attr="nonce=${csp_nonce}">
+            for (let lineNumEl of document.querySelectorAll('td.u-lineNum')) {
+              lineNumEl.onclick = () => {
+                window.location.hash =
+                    `#${lineNumEl.getAttribute('data-line-number')}`;
+              };
+            }
+          </script>
+        </th:block>
+        <div th:if="${lines.isEmpty()}" class="FileContents-empty">Empty file</div>
       </th:block>
-      <div th:if="${lines.isEmpty()}" class="FileContents-empty">Empty file</div>
+      <div th:if="${lines == null}" class="FileContents-binary">
+        <img th:if="${imgBlob != null and imgBlob != ''}" th:src="${imgBlob}"/>
+        <th:block th:unless="${imgBlob != null and imgBlob != ''}" th:text="${size} + '-byte binary file'"></th:block>
+      </div>
     </th:block>
-    <div th:if="${lines == null}" class="FileContents-binary">
-      <img th:if="${imgBlob != null and imgBlob != ''}" th:src="${imgBlob}"/>
-      <th:block th:unless="${imgBlob != null and imgBlob != ''}" th:text="${size} + '-byte binary file'"></th:block>
-    </div>
   </th:block>
 
   <th:block th:fragment="tagDetail(sha, tagger, object, message)">
