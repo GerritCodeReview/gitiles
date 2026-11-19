@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{Common :: head(title=${title}, repositoryName=${repositoryName}, css=null, customVariant=${customVariant})}">
+<head th:replace="~{Common :: head(title=${title}, repositoryName=${repositoryName}, css=(${leanCss} ? ${ {staticUrls['LEAN_CSS_URL'], staticUrls['DOC_CSS_URL'], staticUrls['PRETTIFY_CSS_URL']} } : null), customVariant=${customVariant})}">
 </head>
 <body class="Site">
   <header th:replace="~{Common :: siteHeader(menuEntries=${menuEntries}, customVariant=${customVariant})}"></header>
@@ -14,7 +14,7 @@
   <footer th:replace="~{Common :: customFooter(customVariant=${customVariant})}"></footer>
 
   <th:block th:if="${false}">
-    <pre th:fragment="diffHeader(firstParts, rest, fileIndex)" class="u-pre u-monospace Diff"><a th:name="'F' + ${fileIndex}" class="Diff-fileIndex"></a><th:block th:each="part, stat : ${firstParts}"><th:block th:if="${stat.index > 0}"> </th:block><a th:if="${part['url'] != null and part['url'] != ''}" th:href="${part['url']}" th:text="${part['text']}"></a><th:block th:unless="${part['url'] != null and part['url'] != ''}" th:text="${part['text']}"></th:block></th:block>
+    <pre th:fragment="diffHeader(firstParts, rest, fileIndex)" class="u-pre u-monospace Diff"><a th:name="'F' + ${fileIndex}" class="Diff-fileIndex"></a><th:block th:each="part, stat : ${firstParts}"><th:block th:if="${stat.index > 0}"> </th:block><a th:if="${part['url'] != null and part['url'] != ''}" th:href="${part['url']}" th:text="${part['text']}"></a><th:block th:unless="${part['url'] != null and part['url'] != ''}" th:text="${part['text']}"></th:block></th:block><th:block th:if="${leanPlainTextUrl != null and leanPlainTextUrl != ''}"> [Rendered | <a th:href="${leanPlainTextUrl}">Plain text</a>]</th:block><th:block th:if="${(leanPlainTextUrl == null or leanPlainTextUrl == '') and leanRenderedUrl != null and leanRenderedUrl != ''}"> [<a th:href="${leanRenderedUrl}">Rendered</a> | Plain text]</th:block>
 <th:block th:text="${rest}"></th:block></pre>
   </th:block>
 </body>

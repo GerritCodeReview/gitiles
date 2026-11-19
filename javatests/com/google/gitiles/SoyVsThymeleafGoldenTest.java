@@ -327,6 +327,52 @@ public class SoyVsThymeleafGoldenTest {
   }
 
   @Test
+  public void testLeanDiffParity() throws Exception {
+    RevCommit d1 =
+        repo.branch("lean-diff")
+            .commit()
+            .message("Add Lean file")
+            .add("Math/Diff.lean", "theorem t : True := by sorry\n")
+            .create();
+    repo.branch("lean-diff")
+        .commit()
+        .parent(d1)
+        .message("Finish Lean proof")
+        .add("Math/Diff.lean", "theorem t : True := by trivial\n")
+        .create();
+
+    String path = "/repo/+/refs/heads/lean-diff^!/Math/Diff.lean";
+    String soyRendered = renderWithServlet(soyServlet, path);
+    String thymeleafRendered = renderWithServlet(thymeleafServlet, path);
+    for (String html : ImmutableList.of(soyRendered, thymeleafRendered)) {
+      assertThat(html).contains("lean.css");
+      assertThat(html).contains("doc.css");
+      assertThat(html).contains("prettify.css");
+      assertThat(html).contains("class=\"LeanDiff\"");
+      assertThat(html)
+          .contains(
+              "[Rendered | <a"
+                  + " href=\"/b/repo/+/refs/heads/lean-diff%5E%21/Math/Diff.lean?lean=0\">Plain"
+                  + " text</a>]");
+    }
+    assertThat(snippet(thymeleafRendered, "<pre class=\"u-pre u-monospace Diff\">", "</pre>"))
+        .isEqualTo(snippet(soyRendered, "<pre class=\"u-pre u-monospace Diff\">", "</pre>"));
+
+    String soyPlain = renderWithServlet(soyServlet, path, "lean=0");
+    String thymeleafPlain = renderWithServlet(thymeleafServlet, path, "lean=0");
+    for (String html : ImmutableList.of(soyPlain, thymeleafPlain)) {
+      assertThat(html).doesNotContain("lean.css");
+      assertThat(html).doesNotContain("class=\"LeanDiff\"");
+      assertThat(html)
+          .contains(
+              "[<a href=\"/b/repo/+/refs/heads/lean-diff%5E%21/Math/Diff.lean\">Rendered</a> |"
+                  + " Plain text]");
+    }
+    assertThat(snippet(thymeleafPlain, "<pre class=\"u-pre u-monospace Diff\">", "</pre>"))
+        .isEqualTo(snippet(soyPlain, "<pre class=\"u-pre u-monospace Diff\">", "</pre>"));
+  }
+
+  @Test
   public void testPathDetailBlobRowsParity() throws Exception {
     String soyHtml = renderWithServlet(soyServlet, "/repo/+/master/src/Main.java");
     String thymeleafHtml = renderWithServlet(thymeleafServlet, "/repo/+/master/src/Main.java");
