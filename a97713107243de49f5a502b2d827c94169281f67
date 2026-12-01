@@ -16,6 +16,23 @@
       "message": "https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:build-system/gradle-api/api/.gitattributes?authuser\u003d1",
       "revId": "a97713107243de49f5a502b2d827c94169281f67",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5fd755_923fff5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4617681
+      },
+      "writtenOn": "2026-12-01T17:37:54Z",
+      "side": 1,
+      "message": "https://example.org/post",
+      "revId": "a97713107243de49f5a502b2d827c94169281f67",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ],
   "submitRequirementResults": [
