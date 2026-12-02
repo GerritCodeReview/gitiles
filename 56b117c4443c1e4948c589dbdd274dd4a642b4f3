@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826c12c7_ebc859e3",
+        "filename": "java/com/google/gitiles/lean/LeanLexer.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-02T21:44:22Z",
+      "side": 1,
+      "message": "If a char literal whose body is not an identifier-part character (such as \u0027 \u0027 or \u0027😀\u0027) is immediately followed by a single-character primed identifier like \u0027 \u0027a\u0027r\"\" (at index 5) or \u0027 \u0027a\u0027123, this backward scan stops at the closing quote of the first char literal, causing the forward scan to pair it with a\u0027 as a char literal and return false. When the loop would break at a quote (runStart \u003c i \u0026\u0026 text.charAt(runStart) \u003d\u003d \u0027\\\u0027\u0027), checking whether a valid char literal of length 3 or 4 ends at runStart + 1 and continuing backward from its start fixes this.",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "56b117c4443c1e4948c589dbdd274dd4a642b4f3",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8111d956_6084adca",
+        "filename": "java/com/google/gitiles/lean/LeanLexer.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-02T21:44:22Z",
+      "side": 1,
+      "message": "This new package-private overload has no unit tests in this change yet, and its outLineCommentCol contract is undocumented (it silently no-ops if a caller passes new int[1] without pre-initializing element 0 to a negative value, and throws ArrayIndexOutOfBoundsException on a zero-length array). Please add Javadoc (and consider checking outLineCommentCol.length \u003e 0) along with unit tests in LeanLexerTest covering line-comment column capture and comments inside strings or block comments.",
+      "range": {
+        "startLine": 1341,
+        "startChar": 0,
+        "endLine": 1353,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "56b117c4443c1e4948c589dbdd274dd4a642b4f3",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47260ae7_185c55cb",
+        "filename": "javatests/com/google/gitiles/lean/LeanLexerAdversarialTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-02T21:44:22Z",
+      "side": 1,
+      "message": "Because both the inner s!\"...\" and the outer dbg_trace interpolation use \"{sorry}\", asserting .contains(\"{sorry}\") still passes even if interpCmdStack fails to restore currentInterpIsCmd or the inner s! interpolation is wrongly masked. Using distinct names (such as \"{inner_sorry}\" and \"{outer_sorry}\") and asserting both appear in hygiene mode (and neither in normal mode) will verify both frames independently.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "56b117c4443c1e4948c589dbdd274dd4a642b4f3",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e48958_b6824b50",
+        "filename": "javatests/com/google/gitiles/lean/LeanLexerAdversarialTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-02T21:44:22Z",
+      "side": 1,
+      "message": "This only calls stripLeanCommentsAndStringsForHygiene(sup), where exposeCommandInterps is true so maskOutput is always false and the new appendSpaces(out, startLen) fix at LeanLexer.java:1105 is never exercised. Please also assert UTF-16 length preservation and masking on LeanLexer.stripLeanCommentsAndStrings(sup) (for example, checking hasLength(sup.length()) and doesNotContain(\"sorry\")) so reverting line 1105 to out.append(\u0027 \u0027) would fail the test.",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "56b117c4443c1e4948c589dbdd274dd4a642b4f3",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
