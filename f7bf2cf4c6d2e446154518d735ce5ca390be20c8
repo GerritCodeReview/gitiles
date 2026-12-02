@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3189169_81896a27",
+        "filename": "java/com/google/gitiles/lean/SequenceAligner.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-02T21:44:36Z",
+      "side": 1,
+      "message": "When remainingOverlapWork hits 0 while remainingEditCells \u003e 0 (as happens after large GapEditScorer pairs exhaust FILE_OVERLAP_WORK_BUDGET), lines 402-409 do not short-circuit and tryConsumeOverlapWork(1) breaks prefix/suffix trimming at 0. That pushes nearly identical sequences either into GapEditScorer.overlap (running ensureEncoded before failing tryConsumeOverlapWork and distorting distance to 1.0) or computeLcsLength (burning up to 40k edit cells), and for 1x1 singleton gaps (where scorer is null) falls straight into computeMultisetOverlap without checking or consuming remainingOverlapWork. Short-circuit to 1.0 before ensureEncoded (or once tryConsumeOverlapWork(1) fails and midA * midB exceeds MAX_EDIT_DISTANCE_CELLS / remainingEditCells), and gate computeMultisetOverlap on budget.tryConsumeOverlapWork((long) midA + midB) returning 1.0 when exhausted.",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "f7bf2cf4c6d2e446154518d735ce5ca390be20c8",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340e5812_c1e5462f",
+        "filename": "javatests/com/google/gitiles/lean/LeanDiffEngineAdversarialTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-02T21:44:36Z",
+      "side": 1,
+      "message": "dpAbortBudget triggers at ++dpTicks[0] \u003e\u003d 2, which aborts on the first sliceA item during input tokenization (SequenceAligner.java:1067) rather than inside the homologous fuzzy DP loops (81 entry and tokenization checkAbortNow polls run first). Raising the threshold past 81 (for example \u003e\u003d 100) ensures the abort fires inside the fuzzy-DP scoring loop as noted at lines 348-349.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "f7bf2cf4c6d2e446154518d735ce5ca390be20c8",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfce4a6_cead6c95",
+        "filename": "javatests/com/google/gitiles/lean/LeanDiffEngineAdversarialTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-02T21:44:36Z",
+      "side": 1,
+      "message": "docDroppedPlusInlineAttrB uses \"/-- -/\", which LeanParser parses as docComment() \u003d\u003d \"\" and unconditionally routes to raw lineDiff via (rawDiffers \u0026\u0026 hasEmptyDocComment) at LeanDiffEngine.java:1082, so maskedDocRows passes even if decl.attributes() double-counting were restored. Using a non-empty docComment on both sides (for example via a synthetic LeanDeclaration/LeanBlock pair with \"note\" in docComment() and \"\\u200B\" in raw(), since LeanParser preserves hidden chars in non-empty doc comments) keeps this test sensitive to the masking bug.",
+      "range": {
+        "startLine": 644,
+        "startChar": 0,
+        "endLine": 652,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "f7bf2cf4c6d2e446154518d735ce5ca390be20c8",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef133aa_b0a3ee66",
+        "filename": "javatests/com/google/gitiles/lean/SequenceAlignerAdversarialTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-02T21:44:36Z",
+      "side": 1,
+      "message": "Because smallProbes is encoded into GapEditScorer.vocab before bigVocab, \"hitEnd\" receives vocab ID 10 while \"vocab_0\"..\"vocab_4499\" receive IDs 11..4510 (maxLongId \u003d 4510). Probe 2 (\"hitEnd afterEnd0 ...\") stops at target \u003e maxLongId (SequenceAligner.java:1258) without ever reaching the lo \u003e\u003d lenL branch at line 1267. Including \"vocab_4499\" before \"afterEnd0\" in probe 2 exercises that lo \u003e\u003d lenL exit path.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "f7bf2cf4c6d2e446154518d735ce5ca390be20c8",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
