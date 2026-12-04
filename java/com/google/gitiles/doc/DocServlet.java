@@ -65,7 +65,7 @@ public class DocServlet extends BaseServlet {
   // Generation of ETag logic. Bump this only if DocServlet logic changes
   // significantly enough to impact cached pages. Soy template and source
   // files are automatically hashed as part of the ETag.
-  private static final int ETAG_GEN = 5;
+  private static final int ETAG_GEN = 6;
 
   private final HtmlSanitizer.Factory htmlSanitizer;
 
@@ -148,13 +148,11 @@ public class DocServlet extends BaseServlet {
     renderer.getTemplateHash(SOY_FILE).writeBytesTo(b, 0, b.length);
     h.putBytes(b);
 
+    // Hash the ids' hex names, which works for SHA-1 and SHA-256 ids alike.
     if (navmd != null) {
-      navmd.id.copyRawTo(b, 0);
-      h.putBytes(b);
+      h.putUnencodedChars(navmd.id.name());
     }
-
-    srcmd.id.copyRawTo(b, 0);
-    h.putBytes(b);
+    h.putUnencodedChars(srcmd.id.name());
     return h.hash().toString();
   }
 
