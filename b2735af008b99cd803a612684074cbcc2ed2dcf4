@@ -1,12 +1,13 @@
 {
   "checks": {
     "zuul-check:gitiles": {
-      "state": "RUNNING",
-      "message": "Jobs have started running",
-      "url": "https://ci.gerritcodereview.com/t/gerrit/status/change/661273,1",
+      "state": "SUCCESSFUL",
+      "message": "Change passed all voting jobs",
+      "url": "https://ci.gerritcodereview.com/t/gerrit/buildset/ac11440d29254fab8ca4eb2c690096ac",
       "started": "2026-12-04T00:43:10Z",
+      "finished": "2026-12-04T00:55:06Z",
       "created": "2026-12-04T00:43:10Z",
-      "updated": "2026-12-04T00:43:45Z"
+      "updated": "2026-12-04T00:55:06Z"
     }
   }
 }
