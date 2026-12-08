@@ -16,6 +16,24 @@
       "message": "This change introduces a rendering issue on Firefox due to Thymeleaf not stripping out template whitespace.  Chromium renders correctly due to a minor difference in how it currently implements the CSS Tables spec.  To reproduce, visit any Gitiles file details page on gerrit.googlesource.com or chromium.googlesource.com in Firefox or Ladybird.  Details below.\n\nCSS Tables 3, §2.2.1 \"Fixup algorithm\" allows discarding anonymous inline boxes which \"contain only white space and are between two immediate siblings each of which is a table-non-root box\" (https://www.w3.org/TR/css-tables-3/#fixup-algorithm).  The definition \"table-non-root box\" then branches out to many other nested terms, but for our purposes it is basically a table cell or row.\n\nHowever, this discard step cannot be executed by spec-compliant browsers, because line numbers in `ObjectDetail` templates have the class `u-lineNum`, and ``u-lineNum` has `display: inline-block` (https://gerrit.googlesource.com/gitiles/+/d26eac6e8d283656be680973098ac3d65768ba2c/resources/com/google/gitiles/static/base.css#203).  This then means that the line number cell is no longer a \"table cell\" during layout, and whitespace cannot be eliminated.\n\nI also tested the new Ladybird alpha that just came out (as they\u0027re a new and independent implementation of the spec), and it agrees with Firefox\u0027s interpretation and currently renders with extra spaces.\n\nThe fix is to add `display: table-cell;` to `.FileContents-lineNum`, which makes everything inside `FileContents` a table-internal box, so all whitespace can be dropped.  Alternatively, Thymeleaf could be made to remove whitespace when it\u0027s outputting the template.",
       "revId": "0733c1515780b6ac1a15d1b027ef0e16f8e007e6",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed4b0cf_a3b33c99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152101
+      },
+      "writtenOn": "2026-12-08T00:06:52Z",
+      "side": 1,
+      "message": "Thanks for the detailed report and for digging into the spec. You\u0027re right, Thymeleaf leaves the whitespace between the two cells of each row, and Firefox ends up rendering it.\n\nPatchSet2 takes that whitespace out of the Thymeleaf template, so the rows come out the same as with Soy, and adds a test for it. We re-tested with our internal tools in Firefox, Chrome and WebKit, and the file view now looks the same in all of them.\n\nThe CSS change would work too. We went with the template fix because the CSS change would also affect how the Soy pages look, and we want to keep those unchanged for our internal integration tests.",
+      "parentUuid": "41bd2283_162de8d8",
+      "revId": "0733c1515780b6ac1a15d1b027ef0e16f8e007e6",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
