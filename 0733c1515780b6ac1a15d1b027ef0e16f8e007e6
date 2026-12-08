@@ -34,6 +34,24 @@
       "parentUuid": "41bd2283_162de8d8",
       "revId": "0733c1515780b6ac1a15d1b027ef0e16f8e007e6",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830fad3b_65c97414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4779016
+      },
+      "writtenOn": "2026-12-08T11:41:43Z",
+      "side": 1,
+      "message": "Thanks for the change, confirmed working with a local Gitiles instance on Firefox too.",
+      "parentUuid": "9ed4b0cf_a3b33c99",
+      "revId": "0733c1515780b6ac1a15d1b027ef0e16f8e007e6",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
