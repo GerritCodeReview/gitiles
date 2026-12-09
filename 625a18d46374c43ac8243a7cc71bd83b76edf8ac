@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a384e966_fafb1b29",
+        "filename": "java/com/google/gitiles/lean/LeanSecurity.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-09T21:20:27Z",
+      "side": 1,
+      "message": "Requiring leadingSpaces \u003d\u003d 0 to open a fence introduces a desync with CommonMark\u0027s FencedCodeBlockParser (which opens fences at 0 to 3 leading spaces): a 1-to-3 space indented fence wrapping a column-0 fence (for example, \" ~~~\\n```\\n ~~~\\n\") leaves exceedsMarkdownNestingLimit stuck in inFence \u003d true after the outer fence closes, bypassing all remaining delimiter, pipe, nesting, and heading checks for the rest of the docstring. HTML blocks (such as \"\u003cdiv\u003e\\n```\\n\\n\") and GFM table rows (such as \"| a |\\n| - |\\n``` |\\n\\n\") can trigger the same permanent inFence \u003d true desync. Consider disabling fence skipping once an ambiguous 1-to-3 space fence opener or leading \u0027\u003c\u0027 line is seen (and refusing to open a fence on a line containing \u0027|\u0027 when !prevLineBlank), with regression cases in LeanHtmlSecurityTest.",
+      "range": {
+        "startLine": 1505,
+        "startChar": 0,
+        "endLine": 1532,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "625a18d46374c43ac8243a7cc71bd83b76edf8ac",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178a4309_45469409",
+        "filename": "javatests/com/google/gitiles/lean/LeanHtmlSecurityTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-09T21:20:27Z",
+      "side": 1,
+      "message": "MultiColumnExtension uses \"|||---|||\" rather than \"|||\" as its block marker, so lines 805 to 807 would not render a multicolumn block even if markdown.multicolumn stayed enabled (making the class\u003d\"cols\" check at line 818 vacuous). Please update that block to \"|||---||| 6,6\\nColumn text\\n|||---|||\", and add a named-anchor payload like \"Paragraph {#custom-anchor}\" with assertions verifying name\u003d\"custom-anchor\" is absent so the markdown.namedanchor setting at line 785 is exercised too.",
+      "range": {
+        "startLine": 805,
+        "startChar": 0,
+        "endLine": 819,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "625a18d46374c43ac8243a7cc71bd83b76edf8ac",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6fe517_59cd9a96",
+        "filename": "javatests/com/google/gitiles/lean/LeanRenderingTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-09T21:20:27Z",
+      "side": 1,
+      "message": "Because negTicks only has 3 entries for 4 clock reads (clamping idx at 2), the second operation reads -250L in both beginOperation() and recordOutcome(..., false), yielding a 0 ns delta. As a result, neither backward-jump clamping nor non-zero CPU accumulation with rendered\u003dfalse is actually exercised. Using a 6-entry array such as {-500L, -100L, -100L, -250L, -250L, -150L} lets you cover forward accumulation with rendered\u003dtrue (400L), a backward jump clamped to 0L (-100L to -250L), and positive CPU accumulation with rendered\u003dfalse (500L while filesRendered and outputCharsUsed stay unchanged).",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "625a18d46374c43ac8243a7cc71bd83b76edf8ac",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b59212_623305f7",
+        "filename": "javatests/com/google/gitiles/lean/LeanRenderingTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-09T21:20:27Z",
+      "side": 1,
+      "message": "All three renderBlob CPU-deadline sub-tests currently trip an earlier deadline check than intended: tryConsumeClockCalls \u003e\u003d 6 aborts at the entry of tryRenderMarkdownSafeHtml (LeanHtml.java:890, call #6) before tryConsumeMarkdown (call #7), writerClockCalls \u003e\u003d 9 aborts at the entry of renderHardenedMarkdown (LeanSecurity.java:409, call #9) before BoundedMarkdownWriter is constructed (call #10), and bodyClockCalls \u003e\u003d 4 aborts after scanTrojanRisks (LeanHtml.java:186, call #4) before the block loop (call #5) or BoundedHtml.consume is reached. Please bump those thresholds to \u003e\u003d 7, \u003e\u003d 10, and \u003e\u003d 5 (or \u003e\u003d 6 on a snippet with at least 256 BoundedHtml ops for BoundedHtml.consume), and assert the clock call count so future edits cannot silently shift which guard triggers.",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "625a18d46374c43ac8243a7cc71bd83b76edf8ac",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
