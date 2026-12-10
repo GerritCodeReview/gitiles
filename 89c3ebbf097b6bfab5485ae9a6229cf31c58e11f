@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f47b642_9cba4929",
+        "filename": "java/com/google/gitiles/lean/LeanSecurity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-10T19:19:09Z",
+      "side": 1,
+      "message": "The pipe guard on lines 1521 to 1522 still leaves two CommonMark desyncs that trap `exceedsMarkdownNestingLimit` in `inFence \u003d true` and bypass all remaining DoS checks:\n\n1. After a non-blank paragraph line, a column-0 fence opener with `|` in its info string (such as `\"hello\\n``` |\\n~~~\\n```\\n\" + delimBomb`) opens a real fenced code block in CommonMark, while this skips entering `inFence` without disabling `allowFenceSkipping`; the inner `~~~` then sets `inFence \u003d true` (`fenceChar \u003d \u0027~\u0027`) and stays stuck after the outer backtick fence closes.\n2. Inside a GFM table, a body row like `# |` (such as `\"| a |\\n| - |\\n# |\\n``` |\\n\\n\" + delimBomb`) continues `TableBlockParser` without opening a heading or fence, while this takes the ATX heading branch at line 1564 (setting `prevLineBlank \u003d true` at EOL) so line 1522 enters `inFence \u003d true` on the next `\"``` |\"` row.\n\nDisabling `allowFenceSkipping` on any column-0 fence opener containing `|` regardless of `prevLineBlank` (combining `(leadingSpaces \u003d\u003d 0 \u0026\u0026 hasRestOfLineChar(markdown, i + run, \u0027|\u0027))` into the `allowFenceSkipping \u003d false` branch on line 1517, with `else if (leadingSpaces \u003d\u003d 0)` opening the fence) closes both paths. Please also add regression cases for both payloads in `LeanHtmlSecurityTest.hardenedMarkdownConfigDisablesDangerousExtensions`.",
+      "range": {
+        "startLine": 1517,
+        "startChar": 0,
+        "endLine": 1522,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "89c3ebbf097b6bfab5485ae9a6229cf31c58e11f",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
