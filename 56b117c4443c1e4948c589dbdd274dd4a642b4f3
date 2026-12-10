@@ -25,6 +25,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cc9705_a0790c4c",
+        "filename": "java/com/google/gitiles/lean/LeanLexer.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-10T18:54:48Z",
+      "side": 1,
+      "message": "Done. I updated hasIdentPartBefore\u0027s backward scan to continue past a 3- or 4-char literal ending at runStart + 1 when the loop would otherwise stop on its closing quote, and added regression assertions for `\u0027 \u0027a\u0027r\"\"`, `\u0027 \u0027a\u0027123`, and `\u0027😀\u0027a\u0027r\"\"` in LeanLexerAdversarialTest.",
+      "parentUuid": "826c12c7_ebc859e3",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "56b117c4443c1e4948c589dbdd274dd4a642b4f3",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8111d956_6084adca",
@@ -38,6 +63,31 @@
       "writtenOn": "2026-12-02T21:44:22Z",
       "side": 1,
       "message": "This new package-private overload has no unit tests in this change yet, and its outLineCommentCol contract is undocumented (it silently no-ops if a caller passes new int[1] without pre-initializing element 0 to a negative value, and throws ArrayIndexOutOfBoundsException on a zero-length array). Please add Javadoc (and consider checking outLineCommentCol.length \u003e 0) along with unit tests in LeanLexerTest covering line-comment column capture and comments inside strings or block comments.",
+      "range": {
+        "startLine": 1341,
+        "startChar": 0,
+        "endLine": 1353,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "56b117c4443c1e4948c589dbdd274dd4a642b4f3",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a31b6d8_839ba850",
+        "filename": "java/com/google/gitiles/lean/LeanLexer.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-10T18:54:48Z",
+      "side": 1,
+      "message": "Done. I added Javadoc documenting the outLineCommentCol contract, guarded outLineCommentCol.length \u003e 0 in advanceLeanLexStateCore, and added unit tests in LeanLexerTest covering top-level line-comment capture, comments inside strings and block comments, pre-initialized non-negative values, and zero-length arrays.",
+      "parentUuid": "8111d956_6084adca",
       "range": {
         "startLine": 1341,
         "startChar": 0,
@@ -73,6 +123,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f5dce8_1b403129",
+        "filename": "javatests/com/google/gitiles/lean/LeanLexerAdversarialTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-10T18:54:48Z",
+      "side": 1,
+      "message": "Done. I updated nestedPrefixedInCmd to use distinct names (`{inner_sorry}` and `{outer_sorry}`) and asserted that both appear in hygiene mode and neither appears in normal mode.",
+      "parentUuid": "47260ae7_185c55cb",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "56b117c4443c1e4948c589dbdd274dd4a642b4f3",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8e48958_b6824b50",
@@ -86,6 +161,31 @@
       "writtenOn": "2026-12-02T21:44:22Z",
       "side": 1,
       "message": "This only calls stripLeanCommentsAndStringsForHygiene(sup), where exposeCommandInterps is true so maskOutput is always false and the new appendSpaces(out, startLen) fix at LeanLexer.java:1105 is never exercised. Please also assert UTF-16 length preservation and masking on LeanLexer.stripLeanCommentsAndStrings(sup) (for example, checking hasLength(sup.length()) and doesNotContain(\"sorry\")) so reverting line 1105 to out.append(\u0027 \u0027) would fail the test.",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "56b117c4443c1e4948c589dbdd274dd4a642b4f3",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f325a822_53c51fbb",
+        "filename": "javatests/com/google/gitiles/lean/LeanLexerAdversarialTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-10T18:54:48Z",
+      "side": 1,
+      "message": "Done. I added assertions on LeanLexer.stripLeanCommentsAndStrings(sup) verifying UTF-16 length preservation (`hasLength(sup.length())`) and masking (`doesNotContain(\"sorry\")`).",
+      "parentUuid": "f8e48958_b6824b50",
       "range": {
         "startLine": 597,
         "startChar": 0,
