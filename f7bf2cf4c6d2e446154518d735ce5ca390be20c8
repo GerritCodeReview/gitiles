@@ -25,6 +25,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d80bf32_68536147",
+        "filename": "java/com/google/gitiles/lean/SequenceAligner.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-10T18:54:53Z",
+      "side": 1,
+      "message": "Done. I short-circuited sequenceDistance to 1.0 when prefix/suffix trimming exhausts remainingOverlapWork, added a remainingOverlapWork \u003c\u003d 0 guard before ensureEncoded in GapEditScorer.overlap, and gated computeMultisetOverlap on budget.tryConsumeOverlapWork((long) midA + midB), with regression coverage in SequenceAlignerAdversarialTest.",
+      "parentUuid": "e3189169_81896a27",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "f7bf2cf4c6d2e446154518d735ce5ca390be20c8",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "340e5812_c1e5462f",
@@ -38,6 +63,31 @@
       "writtenOn": "2026-12-02T21:44:36Z",
       "side": 1,
       "message": "dpAbortBudget triggers at ++dpTicks[0] \u003e\u003d 2, which aborts on the first sliceA item during input tokenization (SequenceAligner.java:1067) rather than inside the homologous fuzzy DP loops (81 entry and tokenization checkAbortNow polls run first). Raising the threshold past 81 (for example \u003e\u003d 100) ensures the abort fires inside the fuzzy-DP scoring loop as noted at lines 348-349.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "f7bf2cf4c6d2e446154518d735ce5ca390be20c8",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9653b8bb_1d4657c6",
+        "filename": "javatests/com/google/gitiles/lean/LeanDiffEngineAdversarialTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-10T18:54:53Z",
+      "side": 1,
+      "message": "Done. I raised dpAbortBudget\u0027s abort threshold from \u003e\u003d 2 to \u003e\u003d 100 (and asserted dpTicks[0] \u003d\u003d 100) so the abort fires inside the homologous fuzzy DP loop.",
+      "parentUuid": "340e5812_c1e5462f",
       "range": {
         "startLine": 363,
         "startChar": 0,
@@ -73,6 +123,31 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f4bfcb_7074c129",
+        "filename": "javatests/com/google/gitiles/lean/LeanDiffEngineAdversarialTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-10T18:54:53Z",
+      "side": 1,
+      "message": "Done. I replaced the empty doc comment case with a synthetic LeanBlock/LeanDeclaration pair that has non-empty `docComment() \u003d\u003d \"note\"` on both sides and an extra `\\u200B` in side A\u0027s `raw()`, keeping the test sensitive to inline attribute double-counting.",
+      "parentUuid": "adfce4a6_cead6c95",
+      "range": {
+        "startLine": 644,
+        "startChar": 0,
+        "endLine": 652,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "f7bf2cf4c6d2e446154518d735ce5ca390be20c8",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef133aa_b0a3ee66",
@@ -86,6 +161,31 @@
       "writtenOn": "2026-12-02T21:44:36Z",
       "side": 1,
       "message": "Because smallProbes is encoded into GapEditScorer.vocab before bigVocab, \"hitEnd\" receives vocab ID 10 while \"vocab_0\"..\"vocab_4499\" receive IDs 11..4510 (maxLongId \u003d 4510). Probe 2 (\"hitEnd afterEnd0 ...\") stops at target \u003e maxLongId (SequenceAligner.java:1258) without ever reaching the lo \u003e\u003d lenL branch at line 1267. Including \"vocab_4499\" before \"afterEnd0\" in probe 2 exercises that lo \u003e\u003d lenL exit path.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "f7bf2cf4c6d2e446154518d735ce5ca390be20c8",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08ecd8f_ee22e587",
+        "filename": "javatests/com/google/gitiles/lean/SequenceAlignerAdversarialTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-10T18:54:53Z",
+      "side": 1,
+      "message": "Done. I added `vocab_4499` before `afterEnd0` in probe 2 so the binary search reaches the `lo \u003e\u003d lenL` exit path.",
+      "parentUuid": "fef133aa_b0a3ee66",
       "range": {
         "startLine": 245,
         "startChar": 0,
