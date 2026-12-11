@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a024ad_ca9d32be",
+        "filename": "java/com/google/gitiles/LogData.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5005823
+      },
+      "writtenOn": "2026-12-11T21:44:37Z",
+      "side": 1,
+      "message": "Please fix this INFO reported by CL Review Agent: [Gerrit Review Agent] **Per-commit `renderer.render(...)` inside the loop loses ...\n\n[Gerrit Review Agent] **Per-commit `renderer.render(...)` inside the loop loses `entryRenderer` reuse.**\n\nPreviously, `newRenderer` was hoisted outside the `paginator` loop so `getSauce()` and injected globals (`staticUrls`, `ij`) were resolved once per log page. Calling `renderer.render(...)` on each commit invokes `newRenderer(templateName)` on every iteration; in `DebugRenderer` (used by `DevServer`), `getSauce()` recompiles all Soy templates from disk on every call, which can significantly slow down log pages in local development.\n\nConsider keeping a lightweight reusable template-renderer handle on `Renderer` (or caching compiled templates in `DebugRenderer`) if `DevServer` log rendering performance matters here.\n\n[🔗](http://go/tj/cns/gg-d/home/groupagent-grev-review/review_trajectories/2026-12-04/cl661267_afdd9c62-40d7-48d2-8f4c-ecbae36421d3.pb)",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "18d05e66d8f329e4b02465a9698addc30c16ded2",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7101e954_6c5d0ee9",
+        "filename": "java/com/google/gitiles/Renderer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5005823
+      },
+      "writtenOn": "2026-12-11T21:44:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by CL Review Agent: [Gerrit Review Agent] **Wrapping `IOException` in `UncheckedIOException` alters ...\n\n[Gerrit Review Agent] **Wrapping `IOException` in `UncheckedIOException` alters error-handling behavior in `renderHtml` and `renderHtmlStreaming`.**\n\nPreviously, `renderHtml` and `renderHtmlStreaming` called `newRenderer(templateName, Optional.of(req))` directly and let `IOException` propagate (for example, from `fileSearchEnabled` reading config or `fileSearchTreeUrl` resolving `HEAD`). Delegating to this `render` overload now converts any `IOException` into `UncheckedIOException`.\n\nBecause `DefaultErrorHandlingFilter.doFilter` only catches `IOException | ServletException` (and catches `IOException` around its own `renderHtml` calls to attach suppressed exceptions), an `IOException` during `newRenderer` will now escape as an unhandled `RuntimeException` instead of rendering a 500 error page.\n\nConsider declaring `throws IOException` on `render(String, Optional\u003cHttpServletRequest\u003e, Map\u003cString, ?\u003e)` (and on `render(String, Map\u003cString, ?\u003e)` for consistency with `render(Appendable, ...)`, since its caller `HtmlDiffFormatter.renderHeader` already throws `IOException`).\n\n[🔗](http://go/tj/cns/gg-d/home/groupagent-grev-review/review_trajectories/2026-12-04/cl661267_afdd9c62-40d7-48d2-8f4c-ecbae36421d3.pb)",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 0
+      },
+      "revId": "18d05e66d8f329e4b02465a9698addc30c16ded2",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
