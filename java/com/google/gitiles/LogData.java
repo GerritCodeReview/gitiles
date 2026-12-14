@@ -22,7 +22,6 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.google.gitiles.CommitData.Field;
-import com.google.template.soy.jbcsrc.api.SoySauce;
 import java.io.IOException;
 import java.io.Writer;
 import java.util.Map;
@@ -36,7 +35,7 @@ import org.eclipse.jgit.lib.ObjectId;
 import org.eclipse.jgit.revwalk.RevCommit;
 import org.eclipse.jgit.revwalk.RevWalk;
 
-public class LogSoyData {
+public class LogData {
   private static final ImmutableSet<Field> FIELDS =
       Sets.immutableEnumSet(
           Field.ABBREV_SHA,
@@ -63,9 +62,9 @@ public class LogSoyData {
   private final GitilesView view;
   private final Set<Field> fields;
   private final String variant;
-  private CommitSoyData csd;
+  private CommitTemplateData csd;
 
-  public LogSoyData(HttpServletRequest req, GitilesAccess access, String pretty)
+  public LogData(HttpServletRequest req, GitilesAccess access, String pretty)
       throws IOException {
     this.req = checkNotNull(req);
     this.view = checkNotNull(ViewFilter.getView(req));
@@ -78,12 +77,6 @@ public class LogSoyData {
     variant = firstNonNull(config.getString("logFormat", pretty, "variant"), pretty);
   }
 
-  private void renderHtml(SoySauce.Renderer renderer, Appendable out) throws IOException {
-    if (!renderer.renderHtml(out).result().isDone()) {
-      throw new IOException("failed to render HTML");
-    }
-  }
-
   public void renderStreaming(
       Paginator paginator,
       @Nullable String revision,
@@ -92,35 +85,35 @@ public class LogSoyData {
       DateFormatter df,
       FooterBehavior footerBehavior)
       throws IOException {
-    renderHtml(
-        renderer
-            .newRenderer("com.google.gitiles.templates.LogDetail.logEntriesHeader")
-            .setData(toHeaderSoyData(paginator, revision)),
-        writer);
+    renderer.render(
+        writer,
+        "com.google.gitiles.templates.LogDetail.logEntriesHeader",
+        toHeaderTemplateData(paginator, revision));
 
-    SoySauce.Renderer entryRenderer =
-        renderer.newRenderer("com.google.gitiles.templates.LogDetail.logEntryWrapper");
     boolean renderedEntries = false;
     for (RevCommit c : paginator) {
       RevWalk walk = paginator.getWalk();
       if (!walk.isRetainBody()) {
         walk.parseBody(c);
       }
-      renderHtml(entryRenderer.setData(toEntrySoyData(paginator, c, df)), writer);
+      renderer.render(
+          writer,
+          "com.google.gitiles.templates.LogDetail.logEntryWrapper",
+          toEntryTemplateData(paginator, c, df));
       renderedEntries = true;
     }
     if (!renderedEntries) {
-      renderHtml(renderer.newRenderer("com.google.gitiles.templates.LogDetail.emptyLog"), writer);
+      renderer.render(
+          writer, "com.google.gitiles.templates.LogDetail.emptyLog", ImmutableMap.of());
     }
 
-    renderHtml(
-        renderer
-            .newRenderer("com.google.gitiles.templates.LogDetail.logEntriesFooter")
-            .setData(toFooterSoyData(paginator, revision, footerBehavior)),
-        writer);
+    renderer.render(
+        writer,
+        "com.google.gitiles.templates.LogDetail.logEntriesFooter",
+        toFooterTemplateData(paginator, revision, footerBehavior));
   }
 
-  private Map<String, Object> toHeaderSoyData(Paginator paginator, @Nullable String revision) {
+  private Map<String, Object> toHeaderTemplateData(Paginator paginator, @Nullable String revision) {
     Map<String, Object> data = Maps.newHashMapWithExpectedSize(1);
     ObjectId prev = paginator.getPreviousStart();
     if (prev != null) {
@@ -135,23 +128,23 @@ public class LogSoyData {
     return data;
   }
 
-  private Map<String, Object> toEntrySoyData(Paginator paginator, RevCommit c, DateFormatter df)
-      throws IOException {
+  private Map<String, Object> toEntryTemplateData(
+      Paginator paginator, RevCommit c, DateFormatter df) throws IOException {
     if (csd == null) {
-      csd = new CommitSoyData();
+      csd = new CommitTemplateData();
     }
 
-    Map<String, Object> entry = csd.toSoyData(req, paginator.getWalk(), c, fields, df);
+    Map<String, Object> entry = csd.toTemplateData(req, paginator.getWalk(), c, fields, df);
     DiffEntry rename = paginator.getRename(c);
     if (rename != null) {
-      entry.put("rename", toRenameSoyData(rename));
+      entry.put("rename", toRenameTemplateData(rename));
     }
     return ImmutableMap.of(
         "variant", variant,
         "entry", entry);
   }
 
-  private @Nullable Map<String, Object> toRenameSoyData(DiffEntry entry) {
+  private @Nullable Map<String, Object> toRenameTemplateData(DiffEntry entry) {
     if (entry == null) {
       return null;
     }
@@ -166,7 +159,7 @@ public class LogSoyData {
         "score", entry.getScore());
   }
 
-  private Map<String, Object> toFooterSoyData(
+  private Map<String, Object> toFooterTemplateData(
       Paginator paginator, @Nullable String revision, FooterBehavior behavior) {
     switch (behavior) {
       case NEXT:

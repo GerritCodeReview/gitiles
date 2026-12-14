@@ -66,11 +66,27 @@ Default: `false`, repositories need to be explicitly marked for export.
 exportAll = true
 ```
 
+### Template engine
+
+Gitiles renders its pages with one of two template engines, chosen with
+`renderer`:
+
+* `soy` (default): [Closure Templates](https://github.com/google/closure-templates),
+  the `.soy` files in `resources/com/google/gitiles/templates/`. Deprecated,
+  and may be removed in a future release.
+* `thymeleaf`: [Thymeleaf 3.1](https://www.thymeleaf.org/), the `.html` files
+  in the same directory.
+
+```
+[gitiles]
+renderer = thymeleaf
+```
+
 ### Custom templating
 
-The web views are defined via Soy templates, you inject your own version which
-will be passed to the renderer. See `.soy` files in the source code for
-available templates
+With the default Soy engine, the web views are defined via Soy templates, you
+inject your own version which will be passed to the renderer. See `.soy` files
+in the source code for available templates
 
 ```
 [gitiles]
@@ -78,10 +94,18 @@ customTemplates = path/to/somefile.soy
 customTemplates = path/to/another.soy
 ```
 
+With `renderer = thymeleaf`, `customTemplates` is an HTML file instead, which
+can define the `th:fragment`s `customHeadTagPart` (added to `<head>`),
+`customHeader`, `customFooter` and
+`customDocFooter(sourceUrl, logUrl, blameUrl)`, used when
+`[template] customVariant` is set. If `customTemplates` names a `.soy` file,
+the `.html` file next to it is used.
+
 ### Custom styling
 
-It's possible to inject custom styles within the template. To do this add
-the following to `gitiles.config`:
+It's possible to inject custom styles within the template. With
+`renderer = thymeleaf`, use a `customHeadTagPart` fragment as described above.
+With Soy, add the following to `gitiles.config`:
 ```
 [gitiles]
     customTemplates = path/to/afile.soy

@@ -12,7 +12,8 @@ for details.
 
 Gitiles is configurable in a git-style configuration file named
 `gitiles.config`. Refer to the [configuration documentation](/Documentation/config.md)
-for details.
+for details, including how to choose the
+[template engine](/Documentation/config.md#Template-engine).
 
 ## Bugs
 

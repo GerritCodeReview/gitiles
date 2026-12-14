@@ -17,6 +17,7 @@ package com.google.gitiles;
 import static com.google.common.truth.Truth.assertThat;
 
 import com.google.common.collect.ImmutableMap;
+import java.util.regex.Pattern;
 import javax.annotation.Nullable;
 import javax.servlet.http.HttpServletRequest;
 import org.eclipse.jgit.lib.Config;
@@ -186,5 +187,79 @@ public class LinkifierTest {
     config.setString("commentlink", "foo", "match", "bad-regex(");
     new Linkifier(TestGitilesUrls.URLS, config);
     // Must not throw an exception
+  }
+
+  @Test
+  public void commentlinkSanitizesUnsafeUriSchemes() {
+    Config config = new Config();
+    config.setString("commentlink", "jssink", "match", "(POC-\\d+)");
+    config.setString("commentlink", "jssink", "link", "javascript:alert(document.domain)//$1");
+    config.setString("commentlink", "datasink", "match", "(DATA-\\d+)");
+    config.setString("commentlink", "datasink", "link", "data:text/html,<script>alert(1)</script>");
+    config.setString("commentlink", "dynamic", "match", "Dynamic:\\s*(\\S+)");
+    config.setString("commentlink", "dynamic", "link", "$1");
+    config.setString("commentlink", "mailto", "match", "mailto:([a-z]+@example\\.com)");
+    config.setString("commentlink", "mailto", "link", "mailto:$1");
+    config.setString("commentlink", "relative", "match", "(REL-\\d+)");
+    config.setString("commentlink", "relative", "link", "/#/q/$1");
+
+    Linkifier l = new Linkifier(TestGitilesUrls.URLS, config);
+
+    assertThat(l.linkify(REQ, "See POC-1 and DATA-2"))
+        .containsExactly(
+            ImmutableMap.of("text", "See "),
+            ImmutableMap.of("text", "POC-1", "url", "about:invalid#zSoyz"),
+            ImmutableMap.of("text", " and "),
+            ImmutableMap.of("text", "DATA-2", "url", "about:invalid#zSoyz"))
+        .inOrder();
+
+    assertThat(l.linkify(REQ, "Dynamic: JaVaScRiPt:alert(1)"))
+        .containsExactly(
+            ImmutableMap.of("text", "Dynamic: JaVaScRiPt:alert(1)", "url", "about:invalid#zSoyz"))
+        .inOrder();
+
+    assertThat(l.linkify(REQ, "Contact mailto:dev@example.com about REL-42"))
+        .containsExactly(
+            ImmutableMap.of("text", "Contact "),
+            ImmutableMap.of("text", "mailto:dev@example.com", "url", "mailto:dev@example.com"),
+            ImmutableMap.of("text", " about "),
+            ImmutableMap.of("text", "REL-42", "url", "/#/q/REL-42"))
+        .inOrder();
+  }
+
+  @Test
+  public void commentLinkInfoSanitizesStaticLinksOnConstruction() {
+    CommentLinkInfo unsafe =
+        new CommentLinkInfo(Pattern.compile("(POC-\\d+)"), "javascript:alert('$1')");
+    assertThat(unsafe.linkify("POC-1"))
+        .containsExactly(ImmutableMap.of("text", "POC-1", "url", "about:invalid#zSoyz"));
+
+    CommentLinkInfo safe = new CommentLinkInfo(Pattern.compile("bug (\\d+)"), "https://bugs/$1");
+    assertThat(safe.linkify("bug 5"))
+        .containsExactly(ImmutableMap.of("text", "bug 5", "url", "https://bugs/5"));
+  }
+
+  @Test
+  public void commentLinkInfoSanitizesLinksExpandedFromEscapes() {
+    // Matcher.replaceAll turns "\." into ".", expanding the link to git://example.com/../repo.
+    CommentLinkInfo escaped =
+        new CommentLinkInfo(Pattern.compile("REPO"), "git://example.com/\\../repo");
+    assertThat(escaped.linkify("REPO"))
+        .containsExactly(ImmutableMap.of("text", "REPO", "url", "about:invalid#zSoyz"));
+  }
+
+  @Test
+  public void commentLinkInfoSanitizesLinksWithGroupReferenceSchemes() {
+    CommentLinkInfo dynamic = new CommentLinkInfo(Pattern.compile("Link: (\\S+)"), "$1");
+    assertThat(dynamic.linkify("Link: https://example.com/a"))
+        .containsExactly(
+            ImmutableMap.of("text", "Link: https://example.com/a", "url", "https://example.com/a"));
+    assertThat(dynamic.linkify("Link: javascript:alert(1)"))
+        .containsExactly(
+            ImmutableMap.of("text", "Link: javascript:alert(1)", "url", "about:invalid#zSoyz"));
+
+    CommentLinkInfo prefixed = new CommentLinkInfo(Pattern.compile("JS-(\\w+)"), "java$1:alert(1)");
+    assertThat(prefixed.linkify("JS-script"))
+        .containsExactly(ImmutableMap.of("text", "JS-script", "url", "about:invalid#zSoyz"));
   }
 }

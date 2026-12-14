@@ -16,6 +16,7 @@ package com.google.gitiles;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 
+import com.google.common.base.CharMatcher;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
@@ -23,6 +24,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Converts commit message text to soy data in accordance with a commentlink rule.
@@ -44,14 +47,43 @@ import java.util.regex.Pattern;
  *   ImmutableMap.of("text", "bug 5", "url", "http://bugs/5")
  * )
  * </pre>
+ *
+ * <p>Links with unsafe URI schemes are replaced with {@link UriSanitizer#INNOCUOUS_URI}.
  */
 public class CommentLinkInfo {
+  private static final Logger log = LoggerFactory.getLogger(CommentLinkInfo.class);
+
+  private static final CharMatcher SCHEME_DELIMITERS = CharMatcher.anyOf(":/?#");
+
   private final Pattern pattern;
   private final String link;
+  private final boolean sanitizeExpandedLinks;
 
   public CommentLinkInfo(Pattern pattern, String link) {
     this.pattern = checkNotNull(pattern);
-    this.link = checkNotNull(link);
+    this.link = sanitizeLink(checkNotNull(link));
+    // Matcher.replaceAll expands group references ($1) and escapes (\$), so expanded links can
+    // differ from the link sanitized here.
+    this.sanitizeExpandedLinks = this.link.indexOf('$') >= 0 || this.link.indexOf('\\') >= 0;
+  }
+
+  /**
+   * Sanitizes {@code link} unless its scheme comes from a group reference (such as {@code $1}), in
+   * which case only the links expanded by {@link #linkify(String)} can be sanitized.
+   */
+  private static String sanitizeLink(String link) {
+    int groupReference = link.indexOf('$');
+    if (groupReference >= 0) {
+      int schemeEnd = SCHEME_DELIMITERS.indexIn(link);
+      if (schemeEnd < 0 || groupReference < schemeEnd) {
+        return link;
+      }
+    }
+    String sanitized = UriSanitizer.sanitizeUri(link);
+    if (!sanitized.equals(link)) {
+      log.warn("unsafe scheme in commentlink link {}; links will be sanitized", link);
+    }
+    return sanitized;
   }
 
   public List<Map<String, String>> linkify(String input) {
@@ -61,7 +93,8 @@ public class CommentLinkInfo {
     while (m.find()) {
       addText(parsed, input.substring(last, m.start()));
       String text = m.group(0);
-      addLink(parsed, text, pattern.matcher(text).replaceAll(link));
+      String url = pattern.matcher(text).replaceAll(link);
+      addLink(parsed, text, sanitizeExpandedLinks ? UriSanitizer.sanitizeUri(url) : url);
       last = m.end();
     }
     addText(parsed, input.substring(last));
