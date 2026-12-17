@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d497184_944a5d76",
+        "filename": "resources/com/google/gitiles/templates/PathDetail.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1030207
+      },
+      "writtenOn": "2026-12-17T00:40:58Z",
+      "side": 1,
+      "message": "None of the new Lean Thymeleaf branches here or in ObjectDetail.html (lines 101 and 103-106) are currently exercised by tests, since PathServletTest uses DefaultRenderer (Soy) and SoyVsThymeleafGoldenTest only renders non-Lean files. Because Thymeleaf evaluates these expressions lazily at render time, please add a Lean blob parity test in SoyVsThymeleafGoldenTest covering both the default rendered view (lean.css/doc.css, LeanView markup, and Plain text toggle) and ?lean\u003d0 plain-text view.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "4c8a7b404ccba8c76ccb58d36167d289137e4ae7",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
