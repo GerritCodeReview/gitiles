@@ -23,6 +23,31 @@
       "isAi": true,
       "revId": "84f613d6d99591a1f0a147de57059ccb5eee351d",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19409e9_b94ed501",
+        "filename": "resources/com/google/gitiles/templates/DiffDetail.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-17T15:52:01Z",
+      "side": 1,
+      "message": "Done. I added testLeanDiffParity in SoyVsThymeleafGoldenTest covering a .lean diff in both rendered and ?lean\u003d0 modes, verifying CSS loading, toggle links, and Soy/Thymeleaf diff header parity.",
+      "parentUuid": "bf7a2e24_800056c3",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "84f613d6d99591a1f0a147de57059ccb5eee351d",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
