@@ -23,6 +23,31 @@
       "isAi": true,
       "revId": "89c3ebbf097b6bfab5485ae9a6229cf31c58e11f",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d48376a_1e7e3c65",
+        "filename": "java/com/google/gitiles/lean/LeanSecurity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 3461282
+      },
+      "writtenOn": "2026-12-17T00:06:38Z",
+      "side": 1,
+      "message": "Done. I folded (leadingSpaces \u003d\u003d 0 \u0026\u0026 hasRestOfLineChar(markdown, i + run, \u0027|\u0027)) into the allowFenceSkipping \u003d false branch regardless of prevLineBlank, and added regression assertions for both payloads in LeanHtmlSecurityTest.hardenedMarkdownConfigDisablesDangerousExtensions.",
+      "parentUuid": "3f47b642_9cba4929",
+      "range": {
+        "startLine": 1517,
+        "startChar": 0,
+        "endLine": 1522,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "89c3ebbf097b6bfab5485ae9a6229cf31c58e11f",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
