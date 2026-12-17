@@ -1,13 +1,13 @@
 {
   "checks": {
     "zuul-check:gitiles": {
-      "state": "SUCCESSFUL",
-      "message": "Change passed all voting jobs",
-      "url": "https://ci.gerritcodereview.com/t/gerrit/buildset/9ad02e57e1574b2da897061ce6a185b7",
-      "started": "2026-12-10T18:54:20Z",
+      "state": "SCHEDULED",
+      "message": "Change has been enqueued in check",
+      "url": "https://ci.gerritcodereview.com/t/gerrit/status/change/658563,5",
+      "started": "2026-12-17T00:06:32Z",
       "finished": "2026-12-10T19:00:00Z",
       "created": "2026-12-10T18:54:21Z",
-      "updated": "2026-12-10T19:00:00Z"
+      "updated": "2026-12-17T00:06:32Z"
     }
   }
 }
