@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e785f09c_1d489e6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5365848
+      },
+      "writtenOn": "2026-12-19T06:07:44Z",
+      "side": 1,
+      "message": "To publish artifacts we need the next change in this series , change from 623324 to 623421",
+      "revId": "b877b86863b0fd2a8fbeb44067b4e7d5c7f51b19",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
