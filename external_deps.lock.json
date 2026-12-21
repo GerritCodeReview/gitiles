@@ -32,27 +32,27 @@
     "net.java.dev.jna:jna-platform": -561312286,
     "net.sf.jopt-simple:jopt-simple": 906822697,
     "ognl:ognl": 683811136,
-    "org.apache.ant:ant": 51716534,
+    "org.apache.ant:ant": -1075679559,
     "org.apache.commons:commons-compress": -314451781,
     "org.apache.commons:commons-lang3": 1729335886,
     "org.apache.commons:commons-math3": -1738699872,
     "org.apache.commons:commons-text": 1055279470,
     "org.apache.httpcomponents:httpclient": 1643860045,
     "org.apache.httpcomponents:httpcore": -1696303652,
-    "org.apache.sshd:sshd-osgi": -115413327,
-    "org.apache.sshd:sshd-sftp": 292810504,
+    "org.apache.sshd:sshd-osgi": 1504378376,
+    "org.apache.sshd:sshd-sftp": 1912602207,
     "org.assertj:assertj-core": -1145412507,
     "org.attoparser:attoparser": 402400285,
-    "org.bouncycastle:bcpg-jdk18on": 915299298,
-    "org.bouncycastle:bcpkix-jdk18on": -1660815403,
-    "org.bouncycastle:bcprov-jdk18on": -1559819624,
-    "org.bouncycastle:bcutil-jdk18on": 2018001773,
+    "org.bouncycastle:bcpg-jdk18on": 1595357668,
+    "org.bouncycastle:bcpkix-jdk18on": -980757033,
+    "org.bouncycastle:bcprov-jdk18on": 1762180950,
+    "org.bouncycastle:bcutil-jdk18on": -1596907153,
     "org.commonmark:commonmark": 1195706039,
     "org.commonmark:commonmark-ext-autolink": -14213733,
     "org.commonmark:commonmark-ext-gfm-strikethrough": -1869090916,
     "org.commonmark:commonmark-ext-gfm-tables": -1669467072,
     "org.commonmark:commonmark-ext-yaml-front-matter": -1752796379,
-    "org.eclipse.jetty.ee11:jetty-ee11-servlet": 1925464069,
+    "org.eclipse.jetty.ee11:jetty-ee11-servlet": -1009386487,
     "org.eclipse.jetty.ee8:jetty-ee8-nested": 740140505,
     "org.eclipse.jetty.ee8:jetty-ee8-security": -1502309584,
     "org.eclipse.jetty.ee8:jetty-ee8-servlet": -233119159,
@@ -62,7 +62,7 @@
     "org.eclipse.jetty:jetty-server": 350283864,
     "org.eclipse.jetty:jetty-session": 609012057,
     "org.eclipse.jetty:jetty-util": 753118393,
-    "org.eclipse.jetty:jetty-util-ajax": 57972836,
+    "org.eclipse.jetty:jetty-util-ajax": 1418089576,
     "org.hamcrest:hamcrest": -1704983590,
     "org.javassist:javassist": -951061081,
     "org.mockito:mockito-core": -1229333582,
@@ -75,7 +75,7 @@
     "org.ow2.asm:asm-commons": 782423645,
     "org.ow2.asm:asm-tree": 1820278445,
     "org.ow2.asm:asm-util": 1009806609,
-    "org.slf4j:jcl-over-slf4j": 1978020546,
+    "org.slf4j:jcl-over-slf4j": -938726439,
     "org.slf4j:slf4j-api": -1626237844,
     "org.slf4j:slf4j-simple": -1477425522,
     "org.thymeleaf:thymeleaf": -708893293,
@@ -163,10 +163,10 @@
     "net.sf.jopt-simple:jopt-simple:jar:sources": 1072431863,
     "ognl:ognl": 2106764802,
     "ognl:ognl:jar:sources": -133668077,
-    "org.apache.ant:ant": -431447101,
-    "org.apache.ant:ant-launcher": -333622244,
-    "org.apache.ant:ant-launcher:jar:sources": -77100552,
-    "org.apache.ant:ant:jar:sources": 389240804,
+    "org.apache.ant:ant": -1514418716,
+    "org.apache.ant:ant-launcher": 1003170318,
+    "org.apache.ant:ant-launcher:jar:sources": -501050890,
+    "org.apache.ant:ant:jar:sources": -856838821,
     "org.apache.commons:commons-compress": 151329248,
     "org.apache.commons:commons-compress:jar:sources": -1888643111,
     "org.apache.commons:commons-lang3": 1841935436,
@@ -179,26 +179,26 @@
     "org.apache.httpcomponents:httpclient:jar:sources": -779528763,
     "org.apache.httpcomponents:httpcore": 67453319,
     "org.apache.httpcomponents:httpcore:jar:sources": 2134002822,
-    "org.apache.sshd:sshd-common": 2066671334,
-    "org.apache.sshd:sshd-common:jar:sources": 402940425,
-    "org.apache.sshd:sshd-core": 1898532918,
-    "org.apache.sshd:sshd-core:jar:sources": -238465986,
-    "org.apache.sshd:sshd-osgi": 549786594,
-    "org.apache.sshd:sshd-osgi:jar:sources": 710209222,
-    "org.apache.sshd:sshd-sftp": -806736735,
-    "org.apache.sshd:sshd-sftp:jar:sources": -1268961386,
+    "org.apache.sshd:sshd-common": -619235778,
+    "org.apache.sshd:sshd-common:jar:sources": -1527808461,
+    "org.apache.sshd:sshd-core": 1377193580,
+    "org.apache.sshd:sshd-core:jar:sources": -1726312970,
+    "org.apache.sshd:sshd-osgi": -649265105,
+    "org.apache.sshd:sshd-osgi:jar:sources": 628815277,
+    "org.apache.sshd:sshd-sftp": 157950482,
+    "org.apache.sshd:sshd-sftp:jar:sources": 92696735,
     "org.assertj:assertj-core": -253199576,
     "org.assertj:assertj-core:jar:sources": -697161745,
     "org.attoparser:attoparser": -672082190,
     "org.attoparser:attoparser:jar:sources": -2066802271,
-    "org.bouncycastle:bcpg-jdk18on": 1314692470,
-    "org.bouncycastle:bcpg-jdk18on:jar:sources": -1476258101,
-    "org.bouncycastle:bcpkix-jdk18on": -1562281305,
-    "org.bouncycastle:bcpkix-jdk18on:jar:sources": 1945286569,
-    "org.bouncycastle:bcprov-jdk18on": -390275162,
-    "org.bouncycastle:bcprov-jdk18on:jar:sources": -2118706434,
-    "org.bouncycastle:bcutil-jdk18on": -1194874921,
-    "org.bouncycastle:bcutil-jdk18on:jar:sources": -1005159791,
+    "org.bouncycastle:bcpg-jdk18on": 2073136721,
+    "org.bouncycastle:bcpg-jdk18on:jar:sources": 1529809414,
+    "org.bouncycastle:bcpkix-jdk18on": 1203985943,
+    "org.bouncycastle:bcpkix-jdk18on:jar:sources": -1109218937,
+    "org.bouncycastle:bcprov-jdk18on": -1966760047,
+    "org.bouncycastle:bcprov-jdk18on:jar:sources": -1692074452,
+    "org.bouncycastle:bcutil-jdk18on": -1837331697,
+    "org.bouncycastle:bcutil-jdk18on:jar:sources": -1207626996,
     "org.checkerframework:checker-compat-qual": -1467964223,
     "org.checkerframework:checker-compat-qual:jar:sources": 187825033,
     "org.commonmark:commonmark": 965353610,
@@ -211,8 +211,8 @@
     "org.commonmark:commonmark-ext-yaml-front-matter": 1918089254,
     "org.commonmark:commonmark-ext-yaml-front-matter:jar:sources": -902462472,
     "org.commonmark:commonmark:jar:sources": -1511261547,
-    "org.eclipse.jetty.ee11:jetty-ee11-servlet": 688938258,
-    "org.eclipse.jetty.ee11:jetty-ee11-servlet:jar:sources": -873060978,
+    "org.eclipse.jetty.ee11:jetty-ee11-servlet": 1329024364,
+    "org.eclipse.jetty.ee11:jetty-ee11-servlet:jar:sources": 997184556,
     "org.eclipse.jetty.ee8:jetty-ee8-nested": 1759154570,
     "org.eclipse.jetty.ee8:jetty-ee8-nested:jar:sources": 1005566104,
     "org.eclipse.jetty.ee8:jetty-ee8-security": 1461787080,
@@ -232,8 +232,8 @@
     "org.eclipse.jetty:jetty-session": -792297065,
     "org.eclipse.jetty:jetty-session:jar:sources": -88714331,
     "org.eclipse.jetty:jetty-util": 12774316,
-    "org.eclipse.jetty:jetty-util-ajax": -1386608817,
-    "org.eclipse.jetty:jetty-util-ajax:jar:sources": -884639814,
+    "org.eclipse.jetty:jetty-util-ajax": 1736547376,
+    "org.eclipse.jetty:jetty-util-ajax:jar:sources": 899858320,
     "org.eclipse.jetty:jetty-util:jar:sources": -512138282,
     "org.hamcrest:hamcrest": 1282317766,
     "org.hamcrest:hamcrest-core": 649657847,
@@ -263,8 +263,8 @@
     "org.ow2.asm:asm-util": 1574772395,
     "org.ow2.asm:asm-util:jar:sources": -1069535031,
     "org.ow2.asm:asm:jar:sources": 1372783843,
-    "org.slf4j:jcl-over-slf4j": 747384888,
-    "org.slf4j:jcl-over-slf4j:jar:sources": 494484499,
+    "org.slf4j:jcl-over-slf4j": 654857378,
+    "org.slf4j:jcl-over-slf4j:jar:sources": 1447796761,
     "org.slf4j:slf4j-api": -736053657,
     "org.slf4j:slf4j-api:jar:sources": -72528589,
     "org.slf4j:slf4j-simple": -506243416,
@@ -558,17 +558,17 @@
     },
     "org.apache.ant:ant": {
       "shasums": {
-        "jar": "763acda4a69588c9ea8817a952851ff0c2fc4bffa1d081c2565dc407f29d5794",
-        "sources": "817ebf06c0a01d5d59cae996815b154b7b7172d40d75304f39ab107e8133c0d6"
+        "jar": "a12d775f581ad87592b1b1c7ff6fa5bcf6bb784974b94c848b0695ae15765f46",
+        "sources": "52f4b94c0cbb5f64e2edfd9cb1417bdc098b2e64cf720b54cfb097f270add8a1"
       },
-      "version": "1.10.15"
+      "version": "1.10.18"
     },
     "org.apache.ant:ant-launcher": {
       "shasums": {
-        "jar": "5c8551990307a032336d98ddaed549a39a689f07d4d4c6b950601bf22b3d6a1b",
-        "sources": "ab774b88172f80beb0e11e697adbab13e8436b4c959bef51d5dba44f1d192d72"
+        "jar": "b96e61ec45a9cbb2cf8d009c47ca544b451f419df105195a919205af7af47aa2",
+        "sources": "ddf9b51c20faed07ef1585b756cd2fd8f723f4c79aa8b697d250a558f186bffb"
       },
-      "version": "1.10.15"
+      "version": "1.10.18"
     },
     "org.apache.commons:commons-compress": {
       "shasums": {
@@ -614,31 +614,31 @@
     },
     "org.apache.sshd:sshd-common": {
       "shasums": {
-        "jar": "41cef234f894e435ae2141e24baa25baf238a273cd28c6bbadcf830b1b2d68cb",
-        "sources": "c0b0a66452b70e6e3195665bf17a28edcd4ddf2f49801fd4732a7c60e49e9d92"
+        "jar": "ecd7784170b9f984186e39353b7e3bc020be137a37996ecb2671e292e46a0fbe",
+        "sources": "b15649355a6bc865998d7e27fc92336b2982d39a5057ba14d9fceb14bb353fc2"
       },
-      "version": "2.19.0"
+      "version": "2.21.0"
     },
     "org.apache.sshd:sshd-core": {
       "shasums": {
-        "jar": "7215350bf71d95a34494f823a7451f966a2995b59e99fdf8ee9cbd63ef78cdb3",
-        "sources": "c1ced96338bb28821cfb63f86e4cd4a8c2b8b8ec078f85d0b7f91d4864dde0e0"
+        "jar": "1a6f6340cbe052877c873c986b8849178bdf1ff53d2437bd6fe2a2cbf92b719f",
+        "sources": "7bd436a89ffe57f30415935f47a5df7f47b6b3bd70290f1452c6a1db6fcc1c39"
       },
-      "version": "2.19.0"
+      "version": "2.21.0"
     },
     "org.apache.sshd:sshd-osgi": {
       "shasums": {
-        "jar": "0b6b9371c6a97430390b84c23c58f4470927a747e74704a0ca7d19a09a66fe37",
-        "sources": "d11b69618dba155f075571cbd9b21741953c27dfa9a1af09b4024f2183226abe"
+        "jar": "ea5095ffe879f6bda025f4a797a1c69a3f86008ed85d6a7ed07e7e9a908ddf79",
+        "sources": "c66b323064a70175f8e674db5dc4570c70f826dec79a4db2bce69763591bfc10"
       },
-      "version": "2.19.0"
+      "version": "2.21.0"
     },
     "org.apache.sshd:sshd-sftp": {
       "shasums": {
-        "jar": "a3ad30d2feba9fad589c7ad9117fcd9d332823697d59eb424fe2902f4d805575",
-        "sources": "e26b7df972cead5c529bca6ab3e782c27dd43b323f9a54f98d9e23d4f5d03c30"
+        "jar": "7e2c5e078da0da47fe741003328d741aa04adcb72c987d83ce0e80db4e21c330",
+        "sources": "83e709064f71f7508672ed98eecdef55ed595bf2165925822823d80afe43f7b5"
       },
-      "version": "2.19.0"
+      "version": "2.21.0"
     },
     "org.assertj:assertj-core": {
       "shasums": {
@@ -656,31 +656,31 @@
     },
     "org.bouncycastle:bcpg-jdk18on": {
       "shasums": {
-        "jar": "39426367dc247dfaae9b1253457a39298b6b9a6c28a39b908bca829e315323dd",
-        "sources": "605b09bd826d7e4e3e0cb4faf2e9b53a6bcb452be963c91499b79fd8497685be"
+        "jar": "e947b0a18f4f5fc62c925b65f0eaf5987ed3605c6f8b42147d8ac72f11351234",
+        "sources": "3179bf1b193dbb530aac90d2c04ef65369d1034ba2e3e961ba148f4cdf24c42d"
       },
-      "version": "1.85"
+      "version": "1.87"
     },
     "org.bouncycastle:bcpkix-jdk18on": {
       "shasums": {
-        "jar": "c9f82b2d4e99c4bbdfccf684e52cc06ea06a0b567bfd0d08f9c5a3f417055996",
-        "sources": "e5331f467331aba29bda6ddfb0df0da6d568928e29c2b0f20ea2fe123d802d20"
+        "jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1",
+        "sources": "7fc110673a24b6b43565d723bc42f5b03a31049555493158e8a308b632a69477"
       },
-      "version": "1.85"
+      "version": "1.87"
     },
     "org.bouncycastle:bcprov-jdk18on": {
       "shasums": {
-        "jar": "986b0fb92ec10e0c66b43e036ce0077e6150cfaecd1db9fb92b56672e157afe5",
-        "sources": "b37ac84b1d5435ab7b8d166c16ab9f75e09f68f8ec50479bae433939b241b03f"
+        "jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+        "sources": "80f01e81d834fef90f50d1c63d5f5cb9b0fc9d5a71b6e8b105e47c88349a15db"
       },
-      "version": "1.85.2"
+      "version": "1.87"
     },
     "org.bouncycastle:bcutil-jdk18on": {
       "shasums": {
-        "jar": "590f55ed5d68529239898a4a5c4f730b6e37f45d1cfa3fbe51f8485abe32c42d",
-        "sources": "b470a692878f92abf00b9c3af9147a45453250a80930df8f23f1d092c55e2d5e"
+        "jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0",
+        "sources": "764043f9d808b5504abef712b252cd0edb27439a84a1372ffbca5cea6adfb563"
       },
-      "version": "1.85"
+      "version": "1.87"
     },
     "org.checkerframework:checker-compat-qual": {
       "shasums": {
@@ -726,10 +726,10 @@
     },
     "org.eclipse.jetty.ee11:jetty-ee11-servlet": {
       "shasums": {
-        "jar": "af76ee845345f184d96d8f6c926e64f8bda4cf858013598d392ad604d37e6bac",
-        "sources": "0daaa96e80d48f516c580b7f18bcdf2ebdea75654a7fddb1a1a933af36ae2d16"
+        "jar": "bbe739a1bc63a7dcc7c1b89c49c130729231e7fe5065d2b2e011d4b3e6421d63",
+        "sources": "a37ee8f934d68f9942535facbea2ad4614cdb94058f2156bbbe01171eebbe3c1"
       },
-      "version": "12.1.12"
+      "version": "12.1.16"
     },
     "org.eclipse.jetty.ee8:jetty-ee8-nested": {
       "shasums": {
@@ -803,10 +803,10 @@
     },
     "org.eclipse.jetty:jetty-util-ajax": {
       "shasums": {
-        "jar": "ca4d49183b8f92af96c04dab7a40e70cc2ebac554e6de010e1b9a983ae342cb2",
-        "sources": "41bcaeb259a63a898885dd05bfa6b8231051079e38140bbb4f18181a9037b319"
+        "jar": "af14d8d82bcd7a570361bf84580040b831dce090851823328b07c1f0bfe9af24",
+        "sources": "0ad82817dc9dea38a81eac2739f4da4ecd0c66ce42efe05a3818f6351a4a45c5"
       },
-      "version": "12.1.12"
+      "version": "12.1.16"
     },
     "org.hamcrest:hamcrest": {
       "shasums": {
@@ -908,10 +908,10 @@
     },
     "org.slf4j:jcl-over-slf4j": {
       "shasums": {
-        "jar": "ec5c36d57d2dbe100f84878f944575cb7871da32c7a115b8d7e0721277045d67",
-        "sources": "d0a96716020e44f95f1d94c4d2deeda009056847a125453010d4258db6b53776"
+        "jar": "32f95628a4baa60ea8a5b052c8cb6e51d07b0fee3e6092414070874f69daf710",
+        "sources": "16a77e50e2ec588004671e07336c66fb606612e520dd3531be944e345258c212"
       },
-      "version": "2.0.18"
+      "version": "2.0.20"
     },
     "org.slf4j:slf4j-api": {
       "shasums": {
@@ -2152,6 +2152,9 @@
       "org.bouncycastle.openpgp.api.bc",
       "org.bouncycastle.openpgp.api.exception",
       "org.bouncycastle.openpgp.api.jcajce",
+      "org.bouncycastle.openpgp.api.operator",
+      "org.bouncycastle.openpgp.api.operator.bc",
+      "org.bouncycastle.openpgp.api.operator.jcajce",
       "org.bouncycastle.openpgp.api.util",
       "org.bouncycastle.openpgp.bc",
       "org.bouncycastle.openpgp.jcajce",
@@ -2163,6 +2166,9 @@
       "org.bouncycastle.cades",
       "org.bouncycastle.cert",
       "org.bouncycastle.cert.bc",
+      "org.bouncycastle.cert.c509",
+      "org.bouncycastle.cert.c509.bc",
+      "org.bouncycastle.cert.c509.jcajce",
       "org.bouncycastle.cert.cmp",
       "org.bouncycastle.cert.crmf",
       "org.bouncycastle.cert.crmf.bc",
@@ -2276,8 +2282,10 @@
       "org.bouncycastle.crypto.prng",
       "org.bouncycastle.crypto.prng.drbg",
       "org.bouncycastle.crypto.signers",
+      "org.bouncycastle.crypto.signers.lms",
       "org.bouncycastle.crypto.signers.mldsa",
       "org.bouncycastle.crypto.signers.slhdsa",
+      "org.bouncycastle.crypto.signers.xmss",
       "org.bouncycastle.crypto.threshold",
       "org.bouncycastle.crypto.tls",
       "org.bouncycastle.crypto.util",
@@ -2317,17 +2325,24 @@
       "org.bouncycastle.jcajce.provider.asymmetric.frodokem",
       "org.bouncycastle.jcajce.provider.asymmetric.gost",
       "org.bouncycastle.jcajce.provider.asymmetric.ies",
+      "org.bouncycastle.jcajce.provider.asymmetric.lms",
       "org.bouncycastle.jcajce.provider.asymmetric.mldsa",
       "org.bouncycastle.jcajce.provider.asymmetric.mlkem",
       "org.bouncycastle.jcajce.provider.asymmetric.rsa",
       "org.bouncycastle.jcajce.provider.asymmetric.slhdsa",
+      "org.bouncycastle.jcajce.provider.asymmetric.sm9",
       "org.bouncycastle.jcajce.provider.asymmetric.util",
       "org.bouncycastle.jcajce.provider.asymmetric.x509",
+      "org.bouncycastle.jcajce.provider.asymmetric.xmss",
+      "org.bouncycastle.jcajce.provider.asymmetric.xwing",
       "org.bouncycastle.jcajce.provider.config",
       "org.bouncycastle.jcajce.provider.digest",
       "org.bouncycastle.jcajce.provider.drbg",
       "org.bouncycastle.jcajce.provider.kdf",
       "org.bouncycastle.jcajce.provider.kdf.hkdf",
+      "org.bouncycastle.jcajce.provider.kdf.kbkdf",
+      "org.bouncycastle.jcajce.provider.kdf.kmac",
+      "org.bouncycastle.jcajce.provider.kdf.onestep",
       "org.bouncycastle.jcajce.provider.kdf.pbkdf2",
       "org.bouncycastle.jcajce.provider.kdf.scrypt",
       "org.bouncycastle.jcajce.provider.keystore",
@@ -2355,24 +2370,18 @@
       "org.bouncycastle.math.ec.endo",
       "org.bouncycastle.math.ec.rfc7748",
       "org.bouncycastle.math.ec.rfc8032",
+      "org.bouncycastle.math.ec.sm9",
       "org.bouncycastle.math.ec.tools",
       "org.bouncycastle.math.field",
       "org.bouncycastle.math.raw",
       "org.bouncycastle.pqc.asn1",
       "org.bouncycastle.pqc.crypto",
       "org.bouncycastle.pqc.crypto.aimer",
-      "org.bouncycastle.pqc.crypto.cmce",
-      "org.bouncycastle.pqc.crypto.crystals.dilithium",
       "org.bouncycastle.pqc.crypto.faest",
       "org.bouncycastle.pqc.crypto.falcon",
-      "org.bouncycastle.pqc.crypto.frodo",
       "org.bouncycastle.pqc.crypto.haetae",
-      "org.bouncycastle.pqc.crypto.hawk",
       "org.bouncycastle.pqc.crypto.hqc",
-      "org.bouncycastle.pqc.crypto.lms",
       "org.bouncycastle.pqc.crypto.mayo",
-      "org.bouncycastle.pqc.crypto.mldsa",
-      "org.bouncycastle.pqc.crypto.mlkem",
       "org.bouncycastle.pqc.crypto.mqom",
       "org.bouncycastle.pqc.crypto.newhope",
       "org.bouncycastle.pqc.crypto.ntru",
@@ -2381,27 +2390,21 @@
       "org.bouncycastle.pqc.crypto.qruov",
       "org.bouncycastle.pqc.crypto.saber",
       "org.bouncycastle.pqc.crypto.sdith",
-      "org.bouncycastle.pqc.crypto.slhdsa",
+      "org.bouncycastle.pqc.crypto.smaugt",
       "org.bouncycastle.pqc.crypto.snova",
       "org.bouncycastle.pqc.crypto.sphincs",
       "org.bouncycastle.pqc.crypto.sqisign",
       "org.bouncycastle.pqc.crypto.uov",
       "org.bouncycastle.pqc.crypto.util",
-      "org.bouncycastle.pqc.crypto.xmss",
       "org.bouncycastle.pqc.crypto.xwing",
       "org.bouncycastle.pqc.jcajce.interfaces",
       "org.bouncycastle.pqc.jcajce.provider",
       "org.bouncycastle.pqc.jcajce.provider.aimer",
       "org.bouncycastle.pqc.jcajce.provider.bike",
-      "org.bouncycastle.pqc.jcajce.provider.cmce",
-      "org.bouncycastle.pqc.jcajce.provider.dilithium",
       "org.bouncycastle.pqc.jcajce.provider.faest",
       "org.bouncycastle.pqc.jcajce.provider.falcon",
-      "org.bouncycastle.pqc.jcajce.provider.frodo",
       "org.bouncycastle.pqc.jcajce.provider.haetae",
-      "org.bouncycastle.pqc.jcajce.provider.hawk",
       "org.bouncycastle.pqc.jcajce.provider.hqc",
-      "org.bouncycastle.pqc.jcajce.provider.kyber",
       "org.bouncycastle.pqc.jcajce.provider.lms",
       "org.bouncycastle.pqc.jcajce.provider.mayo",
       "org.bouncycastle.pqc.jcajce.provider.mqom",
@@ -2409,21 +2412,20 @@
       "org.bouncycastle.pqc.jcajce.provider.ntru",
       "org.bouncycastle.pqc.jcajce.provider.ntruplus",
       "org.bouncycastle.pqc.jcajce.provider.ntruprime",
-      "org.bouncycastle.pqc.jcajce.provider.picnic",
       "org.bouncycastle.pqc.jcajce.provider.qruov",
       "org.bouncycastle.pqc.jcajce.provider.saber",
       "org.bouncycastle.pqc.jcajce.provider.sdith",
+      "org.bouncycastle.pqc.jcajce.provider.smaugt",
       "org.bouncycastle.pqc.jcajce.provider.snova",
       "org.bouncycastle.pqc.jcajce.provider.sphincs",
-      "org.bouncycastle.pqc.jcajce.provider.sphincsplus",
       "org.bouncycastle.pqc.jcajce.provider.sqisign",
       "org.bouncycastle.pqc.jcajce.provider.uov",
       "org.bouncycastle.pqc.jcajce.provider.util",
       "org.bouncycastle.pqc.jcajce.provider.xmss",
       "org.bouncycastle.pqc.jcajce.spec",
       "org.bouncycastle.pqc.legacy.bike",
-      "org.bouncycastle.pqc.legacy.picnic",
-      "org.bouncycastle.pqc.legacy.rainbow",
+      "org.bouncycastle.pqc.legacy.crystals.dilithium",
+      "org.bouncycastle.pqc.legacy.hawk",
       "org.bouncycastle.pqc.legacy.sphincsplus",
       "org.bouncycastle.pqc.math.ntru",
       "org.bouncycastle.pqc.math.ntru.parameters",
@@ -2468,6 +2470,8 @@
       "org.bouncycastle.asn1.rosstandart",
       "org.bouncycastle.asn1.smime",
       "org.bouncycastle.asn1.tsp",
+      "org.bouncycastle.cbor",
+      "org.bouncycastle.cbor.c509",
       "org.bouncycastle.oer",
       "org.bouncycastle.oer.its",
       "org.bouncycastle.oer.its.etsi102941",
