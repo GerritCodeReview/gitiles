@@ -16,6 +16,23 @@
       "message": "To publish artifacts we need the next change in this series , change from 623324 to 623421",
       "revId": "b877b86863b0fd2a8fbeb44067b4e7d5c7f51b19",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "638e0ea1_b36d942e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5365848
+      },
+      "writtenOn": "2026-12-22T09:13:58Z",
+      "side": 1,
+      "message": "java-pretiffy sources via bazlets overlays.in",
+      "revId": "b877b86863b0fd2a8fbeb44067b4e7d5c7f51b19",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
