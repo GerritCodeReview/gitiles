@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "zuul-check:gitiles": {
+      "state": "SCHEDULED",
+      "message": "Change has been enqueued in check",
+      "url": "https://ci.gerritcodereview.com/t/gerrit/status/change/665023,2",
+      "started": "2026-12-23T21:44:20Z",
+      "created": "2026-12-23T21:44:21Z",
+      "updated": "2026-12-23T21:44:21Z"
+    }
+  }
+}
